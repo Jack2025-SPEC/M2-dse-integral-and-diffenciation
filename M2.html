@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE M2 微积分满分特训营 · 2028备考专版</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#13203c',
+              900: '#0b1426',
+              950: '#060b16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.5rem 0 !important;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+    /* Custom scrollbar for question grid & formula boxes */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.35);
+    }
+    canvas {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Toast Message Container (Replacing alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Confirm Modal (Replacing window.confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">重置所有刷题进度？</h3>
+      <p class="text-sm text-slate-600 mb-6">此操作将清空您在800道题目中的所有“已掌握”记录与答题统计，且无法恢复。</p>
+      <div class="flex justify-end gap-3">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">取消</button>
+        <button id="confirmResetBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO HEADER & 2028 HKDSE M2 COUNTDOWN -->
+  <header class="bg-gradient-to-br from-navy-950 via-navy-900 to-indigo-950 text-white shadow-xl border-b border-indigo-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        
+        <!-- Brand & Syllabus Tag -->
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              HKEAA HKDSE 数学延伸部分单元二 (M2)
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
+              800道精编题库 · 逐题名师教学
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            HKDSE M2 微积分满分特训营 <span class="text-indigo-300 font-bold">· 2028备考专版</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            涵盖微积分概念图解、7大专项共700题（基础/进阶/应用/变率/不定积分/定积分/面积与体积）及100题 <span class="text-amber-300 font-semibold">Curve Sketching 曲线描绘实验室</span>。
+          </p>
+        </div>
+
+        <!-- Countdown & Progress Card -->
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 shrink-0">
+          <!-- 2028 Countdown Box -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-lg min-w-[290px]">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-200 flex items-center gap-1.5">
+                ⏳ 2028年 DSE M2 考试倒计时
+              </span>
+              <button id="toggleDatePickerBtn" class="text-xs text-amber-300 hover:text-amber-200 underline underline-offset-2 font-medium">
+                校准日期
+              </button>
+            </div>
+            <div id="datePickerBox" class="hidden mb-2.5 flex items-center gap-2">
+              <input type="datetime-local" id="examDateInput" class="text-xs bg-slate-900/90 text-white border border-indigo-400/40 rounded-lg px-2 py-1 w-full focus:outline-none" />
+              <button id="saveExamDateBtn" class="text-xs bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-2.5 py-1 rounded-lg shrink-0">保存</button>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-navy-950/70 rounded-xl py-2 px-1 border border-white/10">
+                <div id="cdDays" class="text-xl sm:text-2xl font-extrabold text-amber-300 tabular-nums">---</div>
+                <div class="text-[11px] text-slate-300 font-medium">天 Days</div>
+              </div>
+              <div class="bg-navy-950/70 rounded-xl py-2 px-1 border border-white/10">
+                <div id="cdHours" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">--</div>
+                <div class="text-[11px] text-slate-300 font-medium">时 Hrs</div>
+              </div>
+              <div class="bg-navy-950/70 rounded-xl py-2 px-1 border border-white/10">
+                <div id="cdMins" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">--</div>
+                <div class="text-[11px] text-slate-300 font-medium">分 Min</div>
+              </div>
+              <div class="bg-navy-950/70 rounded-xl py-2 px-1 border border-white/10">
+                <div id="cdSecs" class="text-xl sm:text-2xl font-extrabold text-emerald-300 tabular-nums">--</div>
+                <div class="text-[11px] text-slate-300 font-medium">秒 Sec</div>
+              </div>
+            </div>
+            <div id="examTargetLabel" class="text-[11px] text-slate-400 mt-2 text-right">
+              目标时间: 2028-04-28 08:30 (HKT)
+            </div>
+          </div>
+
+          <!-- Mastery Progress Box -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-lg min-w-[230px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">🏆 备考总进度</span>
+                <span id="masteryBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Lv.1 起航</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span id="totalMasteredCount" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">0</span>
+                <span class="text-xs text-slate-300">/ 800 题已掌握</span>
+              </div>
+              <div class="w-full bg-navy-950/80 rounded-full h-2.5 mt-2.5 overflow-hidden border border-white/10">
+                <div id="totalMasteredBar" class="bg-gradient-to-r from-emerald-400 to-teal-300 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10 text-xs">
+              <span id="masteryPercentText" class="text-slate-300 font-medium">完成度 0.0%</span>
+              <button id="openResetModalBtn" class="text-slate-400 hover:text-rose-300 transition underline">重置记录</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PRIMARY NAVIGATION TABS -->
+      <nav class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-2.5" aria-label="主导航">
+        <button data-tab="concepts" class="main-tab-btn tab-active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+          <span>📐</span>
+          <span>概念理清与图解百科</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-white/20 text-white">5大支柱图解</span>
+        </button>
+        <button data-tab="practice" class="main-tab-btn bg-white/10 hover:bg-white/20 text-slate-200 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+          <span>✍️</span>
+          <span>微积分七大专项题库</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-100">700题 · 每类100题</span>
+        </button>
+        <button data-tab="sketching" class="main-tab-btn bg-white/10 hover:bg-white/20 text-slate-200 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer">
+          <span>📈</span>
+          <span>专属特训：Curve Sketching 实验室</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/30 text-amber-200">100题 · 动态绘图</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: 概念理清与图解百科 (CONCEPTS & VISUAL DIAGRAMS)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-concepts" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">HKDSE M2 微积分核心概念理清与交互图解</h2>
+          <p class="text-sm text-slate-600 mt-1">严格对照考评局 (HKEAA) M2 课程大纲，梳理易混淆定义、公式体系与几何直观，拖动滑块实时观察图像变化。</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-pillar="0" class="pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow-sm transition">1. 微分法则</button>
+          <button data-pillar="1" class="pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">2. 极值与凹凸性</button>
+          <button data-pillar="2" class="pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">3. 曲线描绘五步法</button>
+          <button data-pillar="3" class="pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">4. 积分核心技巧</button>
+          <button data-pillar="4" class="pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">5. 面积与旋转体</button>
+        </div>
+      </div>
+
+      <!-- Pillar Dynamic Content Area -->
+      <div id="pillarContentArea" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Formulas & DSE M2 Syllabus Notes (7 cols) -->
+        <div id="pillarTextCol" class="lg:col-span-7 space-y-5"></div>
+        <!-- Right: Interactive Visual Canvas Diagram (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 sticky top-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 id="pillarDiagramTitle" class="font-bold text-slate-900 text-base">交互式几何图解</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">可拖动交互</span>
+            </div>
+            <div class="relative w-full aspect-[4/3] bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+              <canvas id="conceptCanvas" class="w-full h-full block"></canvas>
+            </div>
+            <div id="conceptControls" class="mt-4 space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <!-- Dynamic sliders injected by JS -->
+            </div>
+            <p id="conceptDiagramCaption" class="text-xs text-slate-600 mt-3 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: 微积分七大专项题库 (700题 · 每部分100题)                         -->
+    <!-- ===================================================================== -->
+    <section id="tab-practice" class="tab-panel hidden space-y-6">
+      <!-- Category Selector Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">七大微积分专项题库 <span class="text-indigo-700">(共 700 题 · 每类 100 题)</span></h2>
+          <span class="text-xs text-slate-500">难度分布：简单 #1–35 (绿) · 进阶 #36–75 (黄) · 困难 #76–100 (红)</span>
+        </div>
+        <div id="categoryTabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+          <!-- 7 Category buttons rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Main Practice Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Sidebar: Difficulty Filter & 1-100 Jump Matrix (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 id="currentCatTitle" class="font-extrabold text-slate-900 text-base">微分基础</h3>
+              <p id="currentCatSub" class="text-xs text-slate-500 mt-0.5">已掌握: 0 / 100 题</p>
+            </div>
+            <span id="currentCatProgressPct" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0%</span>
+          </div>
+
+          <!-- Difficulty Filter Buttons -->
+          <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button data-diff="all" class="diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">全部 100</button>
+            <button data-diff="easy" class="diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-white/60 transition">简单 35</button>
+            <button data-diff="medium" class="diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold text-amber-700 hover:bg-white/60 transition">进阶 40</button>
+            <button data-diff="hard" class="diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold text-rose-700 hover:bg-white/60 transition">困难 25</button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i>简单</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></i>进阶</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i>困难</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></i>已掌握</span>
+          </div>
+
+          <!-- 1..100 Number Grid -->
+          <div id="questionNumberGrid" class="grid grid-cols-10 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- 100 buttons injected here -->
+          </div>
+        </div>
+
+        <!-- Right Main Card: Question Display, Interactive Check & Detailed Teaching (8 cols) -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80">
+            <!-- Question Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span id="qIndexBadge" class="px-3 py-1 rounded-xl text-sm font-extrabold bg-indigo-900 text-white">#1 / 100</span>
+                <span id="qDiffBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">简单 · Easy</span>
+                <span id="qTopicTag" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-600">幂函数与基础求导</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="prevQBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">← 上一题</button>
+                <button id="nextQBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">下一题 →</button>
+              </div>
+            </div>
+
+            <!-- Question Stem & Optional Geometric Diagram -->
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <div id="qStemContainer" class="md:col-span-12 space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">题目内容 (HKDSE M2 标准格式)</div>
+                <div id="qPromptMath" class="text-base sm:text-lg text-slate-900 leading-relaxed bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
+                  <!-- KaTeX problem statement -->
+                </div>
+              </div>
+              <div id="qDiagramWrapper" class="hidden md:col-span-5">
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-col items-center">
+                  <div id="qSvgContainer" class="w-full max-w-[240px] aspect-square flex items-center justify-center"></div>
+                  <span class="text-[11px] text-slate-500 mt-1">几何示意图 (非按比例绘制)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Multiple Choice Self-Test -->
+            <div class="mt-6">
+              <div class="text-xs font-bold text-slate-500 mb-2.5">自测选项（点击选项即时检验答案，或直接查看下方名师教学）：</div>
+              <div id="qOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 4 options injected here -->
+              </div>
+              <div id="qFeedbackBanner" class="hidden mt-3 p-3.5 rounded-xl text-sm font-semibold"></div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button id="toggleSolutionBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer">
+                <span>📖</span>
+                <span id="toggleSolutionBtnText">展开名师详细教学解析</span>
+              </button>
+
+              <button id="toggleMasteredBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition cursor-pointer">
+                <span id="masteredIcon">☐</span>
+                <span id="masteredBtnText">标记为已掌握</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Pedagogical Teaching Card -->
+          <div id="solutionTeachingCard" class="hidden bg-white rounded-2xl p-5 sm:p-7 shadow-md border-2 border-indigo-100 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h4 class="text-base sm:text-lg font-extrabold text-indigo-950 flex items-center gap-2">
+                <span>🎓</span> 名师逐题精讲与 DSE M2 得分点剖析
+              </h4>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">满分步骤示范</span>
+            </div>
+
+            <!-- (a) Concept & Core Formula -->
+            <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
+              <div class="text-xs font-extrabold text-indigo-800 uppercase tracking-wider mb-1.5">一、考点定位与核心公式</div>
+              <div id="solConcept" class="text-sm text-slate-800 leading-relaxed"></div>
+            </div>
+
+            <!-- (b) Step-by-Step Derivation -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+              <div class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">二、分步详细演算 (Step-by-Step)</div>
+              <div id="solSteps" class="text-sm text-slate-900 space-y-2 leading-relaxed"></div>
+            </div>
+
+            <!-- (c) Exam Pitfall -->
+            <div class="bg-amber-50/80 rounded-xl p-4 border border-amber-200/80">
+              <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">三、DSE M2 考官易错点与抢分提示</div>
+              <div id="solPitfall" class="text-sm text-amber-950 leading-relaxed"></div>
+            </div>
+
+            <!-- (d) Final Answer -->
+            <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider">四、标准最终答案</span>
+              <div id="solFinalAns" class="text-base font-bold text-emerald-950"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: 专属特训 · CURVE SKETCHING 曲线描绘实验室 (100题)                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-sketching" class="tab-panel hidden space-y-6">
+      <!-- Top Banner -->
+      <div class="bg-gradient-to-r from-indigo-950 via-navy-900 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-indigo-800/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">HKEAA M2 必考大题专项</span>
+            <span class="text-xs text-slate-300">100题全覆盖：多项式 · 有理函数 · 斜渐近线 · 根式与阻尼三角</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">Curve Sketching 曲线描绘全真实验室 (100题)</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">先点击「隐藏图像」在草稿纸上完成五步法推导，再点击「显示标准 DSE 图像」核对渐近线、极值点与拐点！</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/10 rounded-xl px-4 py-2.5 border border-white/15 text-right">
+            <div class="text-xs text-slate-300">曲线描绘已掌握</div>
+            <div id="csMasteredStat" class="text-lg font-extrabold text-amber-300">0 / 100 题</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curve Sketching Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Difficulty Filter + 100 Curve List (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button data-csdiff="all" class="cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">全部 100</button>
+            <button data-csdiff="easy" class="cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-white/60 transition">简单 35</button>
+            <button data-csdiff="medium" class="cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold text-amber-700 hover:bg-white/60 transition">进阶 40</button>
+            <button data-csdiff="hard" class="cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold text-rose-700 hover:bg-white/60 transition">困难 25</button>
+          </div>
+
+          <div class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70 leading-relaxed">
+            <strong>大纲分级说明：</strong><br/>
+            • <span class="text-emerald-700 font-semibold">简单 (#1–35)</span>：三次及四次多项式曲线<br/>
+            • <span class="text-amber-700 font-semibold">进阶 (#36–75)</span>：分式有理函数、水平/垂直及<strong>斜渐近线</strong><br/>
+            • <span class="text-rose-700 font-semibold">困难 (#76–100)</span>：高次分式、根式渐近线及指数三角曲线
+          </div>
+
+          <div id="csNumberGrid" class="grid grid-cols-10 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- 100 buttons -->
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Plotter & 5-Step DSE M2 Marking Rubric (8 cols) -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Function & Interactive Plotter Card -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <span id="csIndexBadge" class="px-3 py-1 rounded-xl text-sm font-extrabold bg-indigo-900 text-white">CS #1</span>
+                <span id="csDiffBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">简单 · 多项式</span>
+                <span id="csTypeTag" class="text-xs font-medium text-slate-500">三次函数</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="csPrevBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">← 上一题</button>
+                <button id="csNextBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">下一题 →</button>
+              </div>
+            </div>
+
+            <!-- Function Formula Banner -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-1">描绘下列函数之图像 (Sketch the graph of):</div>
+                <div id="csFuncFormula" class="text-lg sm:text-xl font-bold text-slate-900"></div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button id="toggleGraphMaskBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer">
+                  👁️ 隐藏图像 (自己先画草图)
+                </button>
+                <button id="csMasteredBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition cursor-pointer">
+                  ☐ 标记已掌握
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Coordinate Canvas -->
+            <div class="relative w-full aspect-[16/10] bg-white rounded-2xl border-2 border-slate-200 overflow-hidden shadow-inner">
+              <canvas id="csCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+              <!-- Sketch Mask Overlay (when user clicks "Hide Graph to practice") -->
+              <div id="csGraphMaskOverlay" class="hidden absolute inset-0 bg-slate-900/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl mb-3">✏️</div>
+                <h4 class="text-lg font-extrabold text-amber-300 mb-1">草图自测模式已开启</h4>
+                <p class="text-sm text-slate-300 max-w-md mb-4">请根据下方五步法，在纸上求出渐近线、极值点与拐点并画出草图，完成后点击按钮揭晓标准图像！</p>
+                <button id="revealGraphFromMaskBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg transition">
+                  ✨ 揭晓标准 DSE M2 图像与关键点
+                </button>
+              </div>
+              <!-- Live Crosshair Readout -->
+              <div id="csCrosshairHud" class="absolute top-3 left-3 bg-slate-900/85 text-white text-[11px] font-mono px-3 py-1.5 rounded-lg pointer-events-none backdrop-blur-sm">
+                移动鼠标查看坐标 (x, y) 与导数符号
+              </div>
+            </div>
+
+            <!-- Legend for Graph Markers -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-indigo-600 inline-block"></span>函数曲线 $y=f(x)$</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-rose-500 inline-block"></span>渐近线 (Asymptotes)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>极值点 (Turning Points)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>拐点 (Inflexion)</span>
+              </div>
+              <span class="text-[11px] text-slate-400">支持鼠标悬停读数</span>
+            </div>
+          </div>
+
+          <!-- 5-Step Official DSE M2 Marking Scheme Breakdown -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <span>📋</span> DSE M2 考评局标准五步法得分详解
+              </h3>
+              <button id="toggleAllCsStepsBtn" class="text-xs font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-3 py-1.5 rounded-lg transition">
+                一键展开/收起全部步骤
+              </button>
+            </div>
+
+            <div id="csRubricSteps" class="space-y-3">
+              <!-- 5 collapsible rubric steps injected via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">HKDSE M2 微积分满分特训营 · 2028备考专版</strong> — 严格遵循香港考评局 (HKEAA) 数学延伸部分单元二课程及评估指引。
+      </div>
+      <div>
+        共 800 道精选演算与曲线描绘训练题 · 本地自动保存学习进度
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT ENGINE: DATA GENERATORS, KATEX RENDERING & CANVAS PLOTTERS   -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+       * 1. UTILITY FUNCTIONS (FRACTIONS, LATEX HELPERS, TOASTS, STORAGE)
+       * --------------------------------------------------------------------- */
+      function gcd(a, b) {
+        a = Math.abs(Math.round(a));
+        b = Math.abs(Math.round(b));
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      // Format rational number n/d into clean LaTeX
+      function fracTex(n, d) {
+        if (d < 0) { n = -n; d = -d; }
+        if (n === 0) return '0';
+        const g = gcd(n, d);
+        n /= g;
+        d /= g;
+        if (d === 1) return `${n}`;
+        if (n < 0) return `-\\frac{${Math.abs(n)}}{${d}}`;
+        return `\\frac{${n}}{${d}}`;
+      }
+
+      // Format coefficient before a variable (e.g. 1 -> "", -1 -> "-", 3 -> "3")
+      function coeffTex(c, isFirst = true) {
+        if (c === 1) return isFirst ? '' : '+';
+        if (c === -1) return '-';
+        return c > 0 ? (isFirst ? `${c}` : `+${c}`) : `${c}`;
+      }
+
+      // Format constant term (+ c or - c)
+      function constTex(c) {
+        if (c === 0) return '';
+        return c > 0 ? `+ ${c}` : `- ${Math.abs(c)}`;
+      }
+
+      // Render KaTeX safely on any DOM element
+      function renderMathIn(el) {
+        if (!el) return;
+        if (window.renderMathInElement) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false }
+              ],
+              throwOnError: false
+            });
+          } catch (e) {
+            // Fallback silently if KaTeX hasn't finished loading
+          }
+        }
+      }
+
+      // Custom Toast Notification (No alert())
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900 text-white border-slate-700',
+          success: 'bg-emerald-700 text-white border-emerald-500',
+          warn: 'bg-amber-600 text-white border-amber-400'
+        };
+        toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+        toast.textContent = msg;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      // LocalStorage State Management
+      const STORAGE_KEY = 'hkdse_m2_camp_2028_v1';
+      let appState = {
+        mastered: {}, // key: "cat_index" or "cs_index" -> true
+        examDate: '2028-04-28T08:30'
+      };
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            appState = { ...appState, ...parsed };
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+        updateGlobalProgressUI();
+      }
+
+      function updateGlobalProgressUI() {
+        const total = Object.keys(appState.mastered).filter(k => appState.mastered[k]).length;
+        const pct = ((total / 800) * 100).toFixed(1);
+        document.getElementById('totalMasteredCount').textContent = total;
+        document.getElementById('totalMasteredBar').style.width = `${Math.min(100, (total / 800) * 100)}%`;
+        document.getElementById('masteryPercentText').textContent = `完成度 ${pct}%`;
+
+        let badge = 'Lv.1 起航';
+        if (total >= 650) badge = 'Lv.6 5** 巅峰';
+        else if (total >= 450) badge = 'Lv.5 5* 冲刺';
+        else if (total >= 250) badge = 'Lv.4 稳步进阶';
+        else if (total >= 100) badge = 'Lv.3 渐入佳境';
+        else if (total >= 20) badge = 'Lv.2 崭露头角';
+        document.getElementById('masteryBadge').textContent = badge;
+
+        // Update Curve Sketching counter
+        let csCount = 0;
+        for (let i = 1; i <= 100; i++) {
+          if (appState.mastered[`cs_${i}`]) csCount++;
+        }
+        const csStatEl = document.getElementById('csMasteredStat');
+        if (csStatEl) csStatEl.textContent = `${csCount} / 100 题`;
+      }
+
+      /* ---------------------------------------------------------------------
+       * 2. 2028 HKDSE M2 COUNTDOWN ENGINE
+       * --------------------------------------------------------------------- */
+      function initCountdown() {
+        const dateInput = document.getElementById('examDateInput');
+        const toggleBtn = document.getElementById('toggleDatePickerBtn');
+        const pickerBox = document.getElementById('datePickerBox');
+        const saveBtn = document.getElementById('saveExamDateBtn');
+        const targetLabel = document.getElementById('examTargetLabel');
+
+        dateInput.value = appState.examDate || '2028-04-28T08:30';
+
+        toggleBtn.addEventListener('click', () => {
+          pickerBox.classList.toggle('hidden');
+        });
+
+        saveBtn.addEventListener('click', () => {
+          if (dateInput.value) {
+            appState.examDate = dateInput.value;
+            saveState();
+            pickerBox.classList.add('hidden');
+            showToast('已更新 2028 DSE M2 目标考试时间！', 'success');
+          }
+        });
+
+        function tick() {
+          const targetStr = appState.examDate || '2028-04-28T08:30';
+          const targetTime = new Date(targetStr + ':00+08:00').getTime() || new Date(targetStr).getTime();
+          const now = Date.now();
+          let diff = Math.max(0, targetTime - now);
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          diff -= days * (1000 * 60 * 60 * 24);
+          const hours = Math.floor(diff / (1000 * 60 * 60));
+          diff -= hours * (1000 * 60 * 60);
+          const mins = Math.floor(diff / (1000 * 60));
+          diff -= mins * (1000 * 60);
+          const secs = Math.floor(diff / 1000);
+
+          document.getElementById('cdDays').textContent = String(days).padStart(3, '0');
+          document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+          document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+          document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+          targetLabel.textContent = `目标时间: ${targetStr.replace('T', ' ')} (HKT)`;
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      /* ---------------------------------------------------------------------
+       * 3. TAB 1: 概念理清与图解百科 (5 PILLARS + INTERACTIVE CANVAS)
+       * --------------------------------------------------------------------- */
+      const PILLARS = [
+        {
+          title: '一、微分核心法则与基本原理 (Differentiation Rules)',
+          diagramTitle: '割线逼近切线与导数几何意义 $f\'(x_0)$',
+          caption: '拖动滑块改变切点 $x_0$ 与步长 $h$：当 $h \\to 0$ 时，蓝色割线斜率 $\\frac{f(x_0+h)-f(x_0)}{h}$ 趋近于红色切线斜率 $f\'(x_0)$。',
+          controls: [
+            { id: 'x0', label: '切点横坐标 $x_0$', min: -1.8, max: 2.2, step: 0.1, val: 1.0 },
+            { id: 'h', label: '增量步长 $h$ (割线间距)', min: 0.1, max: 1.5, step: 0.1, val: 0.9 }
+          ],
+          cards: [
+            {
+              heading: '1. 基本原理求导 (First Principles) — DSE M2 必考规范',
+              badge: '考评局严格格式',
+              body: `
+                <p class="text-sm text-slate-700 mb-2">若题目要求「從基本原理求導數 (Differentiate from first principles)」，<strong>严禁直接使用幂法则</strong>，必须写出完整极限步骤：</p>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm">
+                  $$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$
+                </div>
+                <p class="text-xs text-amber-800 bg-amber-50 p-2.5 rounded-lg mt-2 border border-amber-200">
+                  <strong>M2 扣分陷阱：</strong>在化简完分子分母的 $h$ 之前，每一行都必须保留 $\\lim_{h \\to 0}$ 符号；只有最后代入 $h=0$ 的那一步才可去掉极限符号。
+                </p>
+              `
+            },
+            {
+              heading: '2. 复合、乘积、商法则及超越函数导数总表',
+              badge: '高频公式',
+              body: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">乘积与商法则</div>
+                    $$(uv)' = u'v + uv'$$
+                    $$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$$
+                  </div>
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">链式法则 (Chain Rule)</div>
+                    $$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$
+                    <div class="text-xs text-slate-500 mt-1">隐函数求导：对 $y$ 项求导后务必乘 $\\frac{dy}{dx}$</div>
+                  </div>
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">三角函数导数 (弧度制)</div>
+                    $$(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x$$
+                    $$(\\tan x)' = \\sec^2 x, \\quad (\\sec x)' = \\sec x\\tan x$$
+                    $$(\\csc x)' = -\\csc x\\cot x, \\quad (\\cot x)' = -\\csc^2 x$$
+                  </div>
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">指数与自然对数 (M2 仅考底数 e)</div>
+                    $$(e^x)' = e^x, \\quad (e^{kx})' = ke^{kx}$$
+                    $$(\\ln x)' = \\frac{1}{x} \\quad (x > 0)$$
+                    <div class="text-xs text-emerald-700 mt-1">对数求导法：处理 $y = x^{\\sin x}$ 或复杂分式乘除</div>
+                  </div>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          title: '二、微分应用：极值判定、凹凸性与拐点',
+          diagramTitle: '一阶导数 $f\'(x)$ 与二阶导数 $f\'\'(x)$ 符号对照图',
+          caption: '观察三次曲线 $f(x) = x^3 - 3x$：绿点 $(-1, 2)$ 为极大值 ($f\'=0, f\'\'<0$)；蓝点 $(1, -2)$ 为极小值 ($f\'=0, f\'\'>0$)；橙点 $(0, 0)$ 为拐点 ($f\'\'$ 变号)。',
+          controls: [
+            { id: 'scanX', label: '观察点位置 $x$', min: -1.8, max: 1.8, step: 0.05, val: -1.0 }
+          ],
+          cards: [
+            {
+              heading: '1. 驻点 (Stationary Points) 与一阶/二阶导数判别法',
+              badge: '极值核心',
+              body: `
+                <p class="text-sm text-slate-700 mb-2">满足 $f'(x_0) = 0$ 的点称为<strong>驻点</strong>。判定其是否为局部极值（Local Extremum）有两种方法：</p>
+                <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                  <li><strong>一阶导数判别法（列表法，万能适用）：</strong>考察 $f'(x)$ 在 $x_0$ 两侧的符号变化：
+                    <br/>由 $+$ 变 $-$ $\\Rightarrow$ <strong>极大值 (Local Maximum)</strong>；由 $-$ 变 $+$ $\\Rightarrow$ <strong>极小值 (Local Minimum)</strong>；不变号 $\\Rightarrow$ 非极值驻点。</li>
+                  <li><strong>二阶导数判别法（快捷判定）：</strong>若 $f'(x_0)=0$ 且 $f''(x_0)$ 存在：
+                    <br/>$f''(x_0) < 0 \\Rightarrow$ 极大值；$f''(x_0) > 0 \\Rightarrow$ 极小值；若 $f''(x_0) = 0$ 则<strong>失效</strong>，必须退回一阶导数符号表！</li>
+                </ul>
+              `
+            },
+            {
+              heading: '2. 凹凸性 (Concavity) 与拐点 (Point of Inflexion)',
+              badge: '高频概念辨析',
+              body: `
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm space-y-1.5">
+                  <div>• <strong>上凹 (Concave upward, ∪形)：</strong>$f''(x) > 0$（切线斜率 $f'(x)$ 递增）</div>
+                  <div>• <strong>下凹 (Concave downward, ∩形)：</strong>$f''(x) < 0$（切线斜率 $f'(x)$ 递减）</div>
+                  <div>• <strong>拐点 (Point of Inflexion)：</strong>连续曲线上<strong>凹凸性发生改变</strong>的点。</div>
+                </div>
+                <p class="text-xs text-rose-800 bg-rose-50 p-2.5 rounded-lg mt-2 border border-rose-200">
+                  <strong>致命误区提醒：</strong>仅得出 $f''(x_0) = 0$ <strong>不能</strong>直接断定 $(x_0, f(x_0))$ 是拐点（例如 $y=x^4$ 在 $x=0$ 处 $y''=0$ 但不是拐点）！必须列出 $f''(x)$ 在 $x_0$ 左右的符号表证明确实发生了变号。
+                </p>
+              `
+            }
+          ]
+        },
+        {
+          title: '三、Curve Sketching 曲线描绘满分五步法 (DSE M2 大纲)',
+          diagramTitle: '有理函数斜渐近线 (Oblique Asymptote) 动态演示',
+          caption: '以 $f(x) = x + 1 + \\frac{k}{x - 1}$ 为例：拖动参数 $k$，观察垂直渐近线 $x=1$ 与斜渐近线 $y=x+1$ 如何约束双曲线分支。',
+          controls: [
+            { id: 'kParam', label: '分子余数参数 $k$', min: -3, max: 3, step: 0.5, val: 1.5 }
+          ],
+          cards: [
+            {
+              heading: 'DSE M2 曲线描绘标准五步得分框架',
+              badge: '满分模板',
+              body: `
+                <ol class="list-decimal pl-5 text-sm text-slate-700 space-y-2">
+                  <li><strong>定义域与对称性 (Domain & Symmetry)：</strong>找出分母为零或根号内为负的除外点；检验 $f(-x)=f(x)$（偶函数，关于 $y$ 轴对称）或 $f(-x)=-f(x)$（奇函数，关于原点对称）。</li>
+                  <li><strong>坐标轴截距 (Intercepts)：</strong>令 $x=0$ 求 $y$ 截距；令 $y=0$ 求 $x$ 截距。</li>
+                  <li><strong>渐近线 (Asymptotes — M2 重点)：</strong>
+                    <ul class="list-disc pl-5 mt-1 text-xs space-y-1 text-slate-600">
+                      <li><strong>垂直渐近线 (Vertical)：</strong>使最简分式分母为 $0$ 的直线 $x = a$。</li>
+                      <li><strong>水平渐近线 (Horizontal)：</strong>若 $\\lim_{x\\to\\pm\\infty} f(x) = L$，则为 $y = L$（分子次数 $\\le$ 分母次数）。</li>
+                      <li><strong>斜渐近线 (Oblique)：</strong>当分子次数比分母<strong>高 1 次</strong>时，利用多项式长除法写成 $f(x) = mx + c + \\frac{R(x)}{Q(x)}$，则斜渐近线为 $y = mx + c$！</li>
+                    </ul>
+                  </li>
+                  <li><strong>一阶导数与极值 (First Derivative & Turning Points)：</strong>求 $f'(x)=0$，列符号表确定增减区间与极值坐标。</li>
+                  <li><strong>二阶导数与拐点 (Second Derivative & Inflexion)：</strong>求 $f''(x)=0$，列符号表确定凹凸性与拐点坐标，最后平滑作图并标出所有特征点与渐近线方程。</li>
+                </ol>
+              `
+            }
+          ]
+        },
+        {
+          title: '四、不定积分与定积分核心技巧 (Integration Techniques)',
+          diagramTitle: '定积分几何意义与对称性质演示',
+          caption: '调节区间上限 $b$，观察定积分 $\\int_a^b f(x)\\,dx$ 作为有向面积（$x$ 轴上方为正，下方为负）的累积过程。',
+          controls: [
+            { id: 'upperB', label: '积分上限 $b$', min: 0.2, max: 3.14, step: 0.05, val: 2.2 }
+          ],
+          cards: [
+            {
+              heading: '1. 换元积分法与三角代换 (Substitution & Trig Sub)',
+              badge: 'M2 核心技巧',
+              body: `
+                <div class="space-y-2 text-sm text-slate-700">
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">常见三角代换口诀（DSE M2 考卷常给出提示或需自行识别）</div>
+                    <div>• 含 $\\sqrt{a^2 - x^2}$ $\\implies$ 设 $x = a\\sin\\theta$ （利用 $1-\\sin^2\\theta = \\cos^2\\theta$）</div>
+                    <div>• 含 $a^2 + x^2$ 或 $\\sqrt{a^2 + x^2}$ $\\implies$ 设 $x = a\\tan\\theta$ （利用 $1+\\tan^2\\theta = \\sec^2\\theta$）</div>
+                  </div>
+                  <p class="text-xs text-amber-800 bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                    <strong>定积分换元铁律：</strong>使用换元法计算定积分时，<strong>必须同步更换上下限</strong>（由 $x$ 的范围换为 $u$ 或 $\\theta$ 的范围），切勿先代回 $x$ 再代入旧上下限，否则极易丢分！
+                  </p>
+                </div>
+              `
+            },
+            {
+              heading: '2. 分部积分法 (Integration by Parts) 与定积分对称性质',
+              badge: '高分利器',
+              body: `
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-sm mb-2">
+                  $$\\int u \\, dv = uv - \\int v \\, du \\quad (\\text{选 } u \\text{ 优先级: LIATE 对数、反三角、代数、三角、指数})$$
+                </div>
+                <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-100 text-xs sm:text-sm space-y-1">
+                  <div>• <strong>奇偶函数对称性：</strong>若 $f$ 为奇函数，$\\int_{-a}^a f(x)\\,dx = 0$；若为偶函数，$\\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx$。</div>
+                  <div>• <strong>King\'s Property（区间再现）：</strong>$\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$（常用于证明题与三角定积分）。</div>
+                </div>
+              `
+            }
+          ]
+        },
+        {
+          title: '五、平面面积与旋转体体积 (Area & Volume of Revolution)',
+          diagramTitle: '圆盘法 (Disc) 与垫圈法 (Washer) 微元演示',
+          caption: '拖动切片位置 $x$，观察曲线 $y=\\sqrt{x}$ 与直线 $y=0.5x$ 围成区域绕 $x$ 轴旋转时形成的垫圈微元 $\\pi(R^2 - r^2)dx$。',
+          controls: [
+            { id: 'sliceX', label: '积分微元切片位置 $x$', min: 0.2, max: 3.8, step: 0.1, val: 2.0 }
+          ],
+          cards: [
+            {
+              heading: '1. 曲线间面积公式 (Area Between Curves)',
+              badge: '微元法思维',
+              body: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">沿 $x$ 轴积分（竖直矩形条 $dx$）</div>
+                    $$A = \\int_a^b [y_{\\text{上}} - y_{\\text{下}}] \\, dx$$
+                  </div>
+                  <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="font-bold text-indigo-900 text-xs mb-1">沿 $y$ 轴积分（水平矩形条 $dy$）</div>
+                    $$A = \\int_c^d [x_{\\text{右}} - x_{\\text{左}}] \\, dy$$
+                  </div>
+                </div>
+              `
+            },
+            {
+              heading: '2. 旋转体体积 (Volume of Revolution) — 仅限圆盘/垫圈法',
+              badge: 'DSE M2 大纲范围',
+              body: `
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm space-y-2">
+                  <div>• <strong>绕 $x$ 轴旋转：</strong>$V = \\pi \\int_a^b y^2 \\, dx$ ；双曲线围成垫圈：$V = \\pi \\int_a^b (y_{\\text{外}}^2 - y_{\\text{内}}^2) \\, dx$</div>
+                  <div>• <strong>绕 $y$ 轴旋转：</strong>$V = \\pi \\int_c^d x^2 \\, dy$ ；双曲线围成垫圈：$V = \\pi \\int_c^d (x_{\\text{外}}^2 - x_{\\text{内}}^2) \\, dy$</div>
+                  <div>• <strong>绕平行线 $y = k$ 旋转：</strong>半径为 $|y - k|$，故 $V = \\pi \\int_a^b (y - k)^2 \\, dx$</div>
+                </div>
+                <p class="text-xs text-rose-800 bg-rose-50 p-2.5 rounded-lg mt-2 border border-rose-200">
+                  <strong>重要警告：</strong>算垫圈体积时，必须是 $\\pi \\int (R^2 - r^2)dx$（先平方再相减），<strong>绝对不能</strong>写成 $\\pi \\int (R - r)^2 dx$！另外注意 DSE M2 大纲不考柱壳法 (Shell Method)。
+                </p>
+              `
+            }
+          ]
+        }
+      ];
+
+      let currentPillarIdx = 0;
+      let pillarSliderValues = {};
+
+      function renderPillar(idx) {
+        currentPillarIdx = idx;
+        const pillar = PILLARS[idx];
+
+        document.querySelectorAll('.pillar-btn').forEach((btn, i) => {
+          if (i === idx) {
+            btn.className = 'pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white shadow-sm transition';
+          } else {
+            btn.className = 'pillar-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          }
+        });
+
+        const textCol = document.getElementById('pillarTextCol');
+        textCol.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 space-y-5">
+            <h3 class="text-lg sm:text-xl font-extrabold text-indigo-950 border-b border-slate-100 pb-3">${pillar.title}</h3>
+            ${pillar.cards.map(c => `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-slate-900 text-sm sm:text-base">${c.heading}</h4>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">${c.badge}</span>
+                </div>
+                <div>${c.body}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('pillarDiagramTitle').textContent = pillar.diagramTitle;
+        document.getElementById('conceptDiagramCaption').textContent = pillar.caption;
+
+        // Build sliders
+        const ctrlBox = document.getElementById('conceptControls');
+        pillarSliderValues = {};
+        ctrlBox.innerHTML = pillar.controls.map(ctrl => {
+          pillarSliderValues[ctrl.id] = ctrl.val;
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <span>${ctrl.label}</span>
+                <span id="val_${ctrl.id}" class="text-indigo-700 font-mono">${ctrl.val}</span>
+              </div>
+              <input type="range" id="slider_${ctrl.id}" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${ctrl.val}"
+                class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+          `;
+        }).join('');
+
+        pillar.controls.forEach(ctrl => {
+          const slider = document.getElementById(`slider_${ctrl.id}`);
+          slider.addEventListener('input', () => {
+            pillarSliderValues[ctrl.id] = parseFloat(slider.value);
+            document.getElementById(`val_${ctrl.id}`).textContent = slider.value;
+            drawConceptCanvas();
+          });
+        });
+
+        renderMathIn(textCol);
+        renderMathIn(document.getElementById('pillarDiagramTitle'));
+        renderMathIn(ctrlBox);
+        renderMathIn(document.getElementById('conceptDiagramCaption'));
+        drawConceptCanvas();
+      }
+
+      function drawConceptCanvas() {
+        const canvas = document.getElementById('conceptCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Helper coordinate mapper
+        const drawAxes = (xMin, xMax, yMin, yMax) => {
+          const toPx = x => ((x - xMin) / (xMax - xMin)) * W;
+          const toPy = y => H - ((y - yMin) / (yMax - yMin)) * H;
+
+          // Grid
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+            ctx.beginPath();
+            ctx.moveTo(toPx(gx), 0);
+            ctx.lineTo(toPx(gx), H);
+            ctx.stroke();
+          }
+          for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+            ctx.beginPath();
+            ctx.moveTo(0, toPy(gy));
+            ctx.lineTo(W, toPy(gy));
+            ctx.stroke();
+          }
+
+          // Axes
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.6;
+          if (yMin <= 0 && yMax >= 0) {
+            ctx.beginPath();
+            ctx.moveTo(0, toPy(0));
+            ctx.lineTo(W, toPy(0));
+            ctx.stroke();
+          }
+          if (xMin <= 0 && xMax >= 0) {
+            ctx.beginPath();
+            ctx.moveTo(toPx(0), 0);
+            ctx.lineTo(toPx(0), H);
+            ctx.stroke();
+          }
+          return { toPx, toPy };
+        };
+
+        if (currentPillarIdx === 0) {
+          // Secant & Tangent on f(x) = 0.5x^2 + 0.5
+          const { toPx, toPy } = drawAxes(-2.5, 3.5, -0.5, 5.5);
+          const f = x => 0.5 * x * x + 0.5;
+          const df = x => x;
+          const x0 = pillarSliderValues.x0 ?? 1.0;
+          const h = pillarSliderValues.h ?? 0.9;
+
+          // Curve
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let px = 0; px <= W; px += 2) {
+            const x = -2.5 + (px / W) * 6;
+            const y = f(x);
+            if (px === 0) ctx.moveTo(px, toPy(y));
+            else ctx.lineTo(px, toPy(y));
+          }
+          ctx.stroke();
+
+          // Tangent line at x0
+          const mTan = df(x0);
+          ctx.strokeStyle = '#e11d48';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(toPx(-2.5), toPy(f(x0) + mTan * (-2.5 - x0)));
+          ctx.lineTo(toPx(3.5), toPy(f(x0) + mTan * (3.5 - x0)));
+          ctx.stroke();
+
+          // Secant line through x0 and x0+h
+          const x1 = x0 + h;
+          const mSec = (f(x1) - f(x0)) / h;
+          ctx.strokeStyle = '#0284c7';
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(toPx(-2.5), toPy(f(x0) + mSec * (-2.5 - x0)));
+          ctx.lineTo(toPx(3.5), toPy(f(x0) + mSec * (3.5 - x0)));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Points
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.arc(toPx(x0), toPy(f(x0)), 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0284c7';
+          ctx.beginPath();
+          ctx.arc(toPx(x1), toPy(f(x1)), 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText(`切线斜率 f'(${x0.toFixed(1)}) = ${mTan.toFixed(2)}`, 12, 22);
+          ctx.fillStyle = '#0284c7';
+          ctx.fillText(`割线斜率 = ${mSec.toFixed(2)}`, 12, 40);
+
+        } else if (currentPillarIdx === 1) {
+          // f(x) = x^3 - 3x
+          const { toPx, toPy } = drawAxes(-2.4, 2.4, -3.5, 3.5);
+          const f = x => x * x * x - 3 * x;
+          const df = x => 3 * x * x - 3;
+          const d2f = x => 6 * x;
+          const sx = pillarSliderValues.scanX ?? -1.0;
+
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let px = 0; px <= W; px += 2) {
+            const x = -2.4 + (px / W) * 4.8;
+            if (px === 0) ctx.moveTo(px, toPy(f(x)));
+            else ctx.lineTo(px, toPy(f(x)));
+          }
+          ctx.stroke();
+
+          // Key points
+          const pts = [
+            { x: -1, y: 2, color: '#10b981', label: '极大 (-1,2)' },
+            { x: 1, y: -2, color: '#2563eb', label: '极小 (1,-2)' },
+            { x: 0, y: 0, color: '#f59e0b', label: '拐点 (0,0)' }
+          ];
+          pts.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(toPx(p.x), toPy(p.y), 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.font = 'bold 11px Noto Sans SC, sans-serif';
+            ctx.fillText(p.label, toPx(p.x) + 6, toPy(p.y) - 6);
+          });
+
+          // Scan marker
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.arc(toPx(sx), toPy(f(sx)), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText(`x=${sx.toFixed(2)}: f'=${df(sx).toFixed(2)}, f''=${d2f(sx).toFixed(2)}`, 12, 22);
+
+        } else if (currentPillarIdx === 2) {
+          // Oblique asymptote f(x) = x + 1 + k/(x - 1)
+          const { toPx, toPy } = drawAxes(-4, 6, -4, 7);
+          const k = pillarSliderValues.kParam ?? 1.5;
+
+          // Vertical asymptote x = 1
+          ctx.strokeStyle = '#e11d48';
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(toPx(1), 0);
+          ctx.lineTo(toPx(1), H);
+          ctx.stroke();
+
+          // Oblique asymptote y = x + 1
+          ctx.strokeStyle = '#d97706';
+          ctx.beginPath();
+          ctx.moveTo(toPx(-4), toPy(-3));
+          ctx.lineTo(toPx(6), toPy(7));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Curve branches
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2.4;
+          [[-4, 0.94], [1.06, 6]].forEach(([a, b]) => {
+            ctx.beginPath();
+            let started = false;
+            for (let x = a; x <= b; x += 0.03) {
+              const y = x + 1 + k / (x - 1);
+              if (y >= -5 && y <= 8) {
+                if (!started) { ctx.moveTo(toPx(x), toPy(y)); started = true; }
+                else ctx.lineTo(toPx(x), toPy(y));
+              }
+            }
+            ctx.stroke();
+          });
+
+          ctx.fillStyle = '#e11d48';
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.fillText('垂直渐近线 x = 1', toPx(1) + 5, 18);
+          ctx.fillStyle = '#d97706';
+          ctx.fillText('斜渐近线 y = x + 1', 12, H - 14);
+
+        } else if (currentPillarIdx === 3) {
+          // Definite integral signed area of sin(x)
+          const { toPx, toPy } = drawAxes(-0.3, 3.5, -1.2, 1.4);
+          const b = pillarSliderValues.upperB ?? 2.2;
+
+          // Shaded area
+          ctx.fillStyle = 'rgba(79, 70, 229, 0.22)';
+          ctx.beginPath();
+          ctx.moveTo(toPx(0), toPy(0));
+          for (let x = 0; x <= b; x += 0.02) {
+            ctx.lineTo(toPx(x), toPy(Math.sin(x)));
+          }
+          ctx.lineTo(toPx(b), toPy(0));
+          ctx.closePath();
+          ctx.fill();
+
+          // Curve sin(x)
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let x = -0.3; x <= 3.5; x += 0.02) {
+            if (x === -0.3) ctx.moveTo(toPx(x), toPy(Math.sin(x)));
+            else ctx.lineTo(toPx(x), toPy(Math.sin(x)));
+          }
+          ctx.stroke();
+
+          const areaVal = 1 - Math.cos(b);
+          ctx.fillStyle = '#1e3a8a';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText(`∫₀^${b.toFixed(2)} sin(x) dx = ${areaVal.toFixed(3)}`, 12, 22);
+
+        } else if (currentPillarIdx === 4) {
+          // Washer method between y = sqrt(x) and y = 0.5x on [0, 4]
+          const { toPx, toPy } = drawAxes(-0.3, 4.4, -2.3, 2.3);
+          const sx = pillarSliderValues.sliceX ?? 2.0;
+
+          // Upper curves
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let x = 0; x <= 4; x += 0.03) {
+            if (x === 0) ctx.moveTo(toPx(x), toPy(Math.sqrt(x)));
+            else ctx.lineTo(toPx(x), toPy(Math.sqrt(x)));
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = '#0284c7';
+          ctx.beginPath();
+          ctx.moveTo(toPx(0), toPy(0));
+          ctx.lineTo(toPx(4), toPy(2));
+          ctx.stroke();
+
+          // Reflected lower curves (dashed)
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#94a3b8';
+          ctx.beginPath();
+          for (let x = 0; x <= 4; x += 0.04) {
+            if (x === 0) ctx.moveTo(toPx(x), toPy(-Math.sqrt(x)));
+            else ctx.lineTo(toPx(x), toPy(-Math.sqrt(x)));
+          }
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(toPx(0), toPy(0));
+          ctx.lineTo(toPx(4), toPy(-2));
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Washer slice at sx
+          const R = Math.sqrt(sx);
+          const r = 0.5 * sx;
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 2;
+          ctx.fillRect(toPx(sx) - 4, toPy(R), 8, toPy(r) - toPy(R));
+          ctx.strokeRect(toPx(sx) - 4, toPy(R), 8, toPy(r) - toPy(R));
+          ctx.fillRect(toPx(sx) - 4, toPy(-r), 8, toPy(-R) - toPy(-r));
+          ctx.strokeRect(toPx(sx) - 4, toPy(-r), 8, toPy(-R) - toPy(-r));
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText(`x=${sx.toFixed(1)}: 外半径 R=${R.toFixed(2)}, 内半径 r=${r.toFixed(2)}`, 12, 22);
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+       * 4. TAB 2: 700-QUESTION DETERMINISTIC GENERATOR (7 CATEGORIES × 100)
+       * --------------------------------------------------------------------- */
+      const CATEGORIES = [
+        { id: 'diff_basic', name: '微分基础', en: 'Diff Basics', desc: '幂法则、乘积/商法则、基础三角与指数求导' },
+        { id: 'diff_adv', name: '微分进阶', en: 'Diff Advanced', desc: '隐函数、对数求导法、高阶导数与微分恒等式证明' },
+        { id: 'diff_app', name: '微分应用题', en: 'Diff Applications', desc: '切线法线方程、圆柱/圆锥/盒体几何最值优化' },
+        { id: 'rate', name: '变率专项', en: 'Rate of Change', desc: '球体膨胀、圆锥注水、滑梯模型、影子与仰角变率' },
+        { id: 'indef_int', name: '不定积分', en: 'Indefinite Int', desc: '换元法、三角代换、分部积分与有理分式积分' },
+        { id: 'def_int', name: '定积分', en: 'Definite Int', desc: '换元改限、奇偶对称性质、King\'s Property 与三角幂次' },
+        { id: 'area_vol', name: '面积与体积', en: 'Area & Volume', desc: '曲线围成面积、绕 x 轴/y 轴/平移轴旋转体体积' }
+      ];
+
+      function getDiffTier(idx1Based) {
+        if (idx1Based <= 35) return { key: 'easy', label: '简单 · Easy', badgeCls: 'bg-emerald-100 text-emerald-800', dotCls: 'bg-emerald-500' };
+        if (idx1Based <= 75) return { key: 'medium', label: '进阶 · Intermediate', badgeCls: 'bg-amber-100 text-amber-800', dotCls: 'bg-amber-500' };
+        return { key: 'hard', label: '困难 · Hard', badgeCls: 'bg-rose-100 text-rose-800', dotCls: 'bg-rose-500' };
+      }
+
+      // Generate geometric SVG for Area, Volume & Rate of Change questions
+      function buildProblemSvg(svgType, params) {
+        if (!svgType) return null;
+        if (svgType === 'cone_water') {
+          return `
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <defs>
+                <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.8"/>
+                </linearGradient>
+              </defs>
+              <!-- Inverted Cone -->
+              <polygon points="30,30 170,30 100,175" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+              <ellipse cx="100" cy="30" rx="70" ry="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+              <!-- Water level -->
+              <polygon points="58,88 142,88 100,175" fill="url(#waterGrad)"/>
+              <ellipse cx="100" cy="88" rx="42" ry="8" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.8"/>
+              <!-- Dimensions -->
+              <line x1="100" y1="30" x2="170" y2="30" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+              <text x="122" y="24" font-size="11" font-weight="bold" fill="#dc2626">R=${params.R}</text>
+              <line x1="100" y1="88" x2="100" y2="175" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="106" y="135" font-size="11" font-weight="bold" fill="#0f172a">h</text>
+              <text x="174" y="105" font-size="11" font-weight="bold" fill="#334155">H=${params.H}</text>
+            </svg>
+          `;
+        }
+        if (svgType === 'ladder') {
+          return `
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <!-- Wall & Floor -->
+              <line x1="35" y1="20" x2="35" y2="170" stroke="#334155" stroke-width="4"/>
+              <line x1="35" y1="170" x2="185" y2="170" stroke="#334155" stroke-width="4"/>
+              <!-- Ladder -->
+              <line x1="35" y1="50" x2="155" y2="170" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+              <text x="98" y="100" font-size="12" font-weight="bold" fill="#b45309">L=${params.L}m</text>
+              <text x="18" y="115" font-size="12" font-weight="bold" fill="#1e3a8a">y</text>
+              <text x="92" y="186" font-size="12" font-weight="bold" fill="#1e3a8a">x</text>
+              <!-- Motion arrows -->
+              <path d="M160,162 L178,162" stroke="#e11d48" stroke-width="2" marker-end="url(#arrow)"/>
+              <text x="148" y="154" font-size="10" font-weight="bold" fill="#e11d48">dx/dt</text>
+            </svg>
+          `;
+        }
+        if (svgType === 'area_parabola') {
+          return `
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <line x1="20" y1="165" x2="185" y2="165" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="35" y1="20" x2="35" y2="180" stroke="#64748b" stroke-width="1.5"/>
+              <!-- Shaded region -->
+              <path d="M35,165 Q95,35 155,165 Z" fill="rgba(79,70,229,0.22)" stroke="#1e3a8a" stroke-width="2.5"/>
+              <text x="72" y="125" font-size="12" font-weight="bold" fill="#1e3a8a">Area</text>
+              <text x="30" y="178" font-size="11" fill="#334155">0</text>
+              <text x="150" y="178" font-size="11" fill="#334155">${params.b}</text>
+            </svg>
+          `;
+        }
+        if (svgType === 'solid_rev') {
+          return `
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <line x1="15" y1="100" x2="185" y2="100" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="30" y1="20" x2="30" y2="180" stroke="#475569" stroke-width="1.5"/>
+              <!-- Upper & Lower Symmetric Profiles -->
+              <path d="M30,100 Q95,35 160,45 L160,155 Q95,165 30,100 Z" fill="rgba(16,185,129,0.2)" stroke="#059669" stroke-width="2"/>
+              <ellipse cx="160" cy="100" rx="12" ry="55" fill="rgba(16,185,129,0.3)" stroke="#059669" stroke-width="2"/>
+              <text x="85" y="42" font-size="11" font-weight="bold" fill="#065f46">y = f(x)</text>
+              <text x="145" y="172" font-size="11" fill="#334155">x = ${params.b}</text>
+            </svg>
+          `;
+        }
+        return null;
+      }
+
+      // Generate a specific question (catId, index 1..100) deterministically
+      function generateQuestion(catId, i) {
+        const tier = getDiffTier(i);
+        const k = ((i - 1) % 10) + 1;
+        const m = Math.floor((i - 1) / 10) + 1; // 1..10
+
+        /* ---------------- 1. 微分基础 (diff_basic) ---------------- */
+        if (catId === 'diff_basic') {
+          if (i <= 35) {
+            const a = (i % 7) + 2;
+            const n = (i % 5) + 3;
+            const b = ((i * 3) % 9) + 1;
+            const c = ((i * 5) % 11) + 2;
+            const ans = `${a * n}x^{${n - 1}} - ${2 * b}x`;
+            return {
+              topic: '多项式幂法则求导',
+              prompt: `已知 $f(x) = ${a}x^{${n}} - ${b}x^2 + ${c}$，求 $f'(x)$。`,
+              options: [
+                `$${ans}$`,
+                `$${a * n}x^{${n}} - ${2 * b}x$`,
+                `$${a}x^{${n - 1}} - ${b}x + ${c}$`,
+                `$${a * n}x^{${n - 1}} - ${b}x^2$`
+              ],
+              correctIdx: 0,
+              concept: '幂法则 (Power Rule)：$\\frac{d}{dx}(x^n) = nx^{n-1}$，且常数的导数为 $0$。',
+              steps: [
+                `逐项应用幂法则求导：`,
+                `$$f'(x) = ${a} \\cdot (${n}x^{${n - 1}}) - ${b} \\cdot (2x^{1}) + 0$$`,
+                `整理系数得：$$f'(x) = ${ans}$$`
+              ],
+              pitfall: '常数项 $+ ' + c + '$ 求导后为 $0$，切勿保留或写成 $1$。',
+              finalAns: `$f'(x) = ${ans}$`
+            };
+          } else if (i <= 75) {
+            const a = ((i - 35) % 6) + 2;
+            const b = ((i - 35) % 5) + 1;
+            if (i % 2 === 0) {
+              const ans = `e^{${a}x}(${a}\\sin ${b}x + ${b}\\cos ${b}x)`;
+              return {
+                topic: '乘积法则与链式法则',
+                prompt: `求 $y = e^{${a}x}\\sin(${b}x)$ 的一阶导数 $\\frac{dy}{dx}$。`,
+                options: [
+                  `$${ans}$`,
+                  `$${a * b}e^{${a}x}\\cos(${b}x)$`,
+                  `$e^{${a}x}(\\sin ${b}x + \\cos ${b}x)$`,
+                  `$e^{${a}x}(${a}\\sin ${b}x - ${b}\\cos ${b}x)$`
+                ],
+                correctIdx: 0,
+                concept: '乘积法则 $(uv)\' = u\'v + uv\'$ 结合链式法则 $(e^{ax})\' = ae^{ax}$ 与 $(\\sin bx)\' = b\\cos bx$。',
+                steps: [
+                  `设 $u = e^{${a}x}$，$v = \\sin(${b}x)$，则 $u' = ${a}e^{${a}x}$，$v' = ${b}\\cos(${b}x)$。`,
+                  `代入乘积法则：$$\\frac{dy}{dx} = ${a}e^{${a}x}\\sin(${b}x) + e^{${a}x}\\cdot ${b}\\cos(${b}x)$$`,
+                  `提取公因式 $e^{${a}x}$：$$\\frac{dy}{dx} = ${ans}$$`
+                ],
+                pitfall: '复合函数求导务必乘以内层导数因子（即 $a$ 和 $b$），不要直接写成 $e^{ax}\\cos(bx)$。',
+                finalAns: `$${ans}$`
+              };
+            } else {
+              const p = ((i - 35) % 5) + 2;
+              const q = ((i - 35) % 4) + 1;
+              const num = -p - q;
+              const ans = `\\frac{${num}}{(x - ${p})^2}`;
+              return {
+                topic: '商法则 (Quotient Rule)',
+                prompt: `若 $f(x) = \\frac{x + ${q}}{x - ${p}}$，求 $f'(x)$。`,
+                options: [
+                  `$${ans}$`,
+                  `$\\frac{${p + q}}{(x - ${p})^2}$`,
+                  `$\\frac{2x + ${q - p}}{(x - ${p})^2}$`,
+                  `$\\frac{${num}}{x - ${p}}$`
+                ],
+                correctIdx: 0,
+                concept: '商法则：$\\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}$，分子中间为减号。',
+                steps: [
+                  `令 $u = x + ${q}$ ($u'=1$)，$v = x - ${p}$ ($v'=1$)。`,
+                  `$$f'(x) = \\frac{1\\cdot(x - ${p}) - (x + ${q})\\cdot 1}{(x - ${p})^2}$$`,
+                  `展开分子合并同类项：$$f'(x) = \\frac{x - ${p} - x - ${q}}{(x - ${p})^2} = ${ans}$$`
+                ],
+                pitfall: '商法则分子是 $u\'v - uv\'$，若写反成 $uv\' - u\'v$ 会导致符号完全相反。',
+                finalAns: `$f'(x) = ${ans}$`
+              };
+            }
+          } else {
+            // Hard: First principles or complex chain rule with ln/sec
+            const a = ((i - 75) % 5) + 2;
+            const c = ((i - 75) % 4) + 1;
+            const ans = `\\frac{${a}}{\\sqrt{${a}x + ${c}}}`;
+            return {
+              topic: '根式复合求导与基本原理衔接',
+              prompt: `已知 $f(x) = 2\\sqrt{${a}x + ${c}}$，利用微分法则求 $f'(x)$（注：在 DSE M2 中亦常考用基本原理证明）。`,
+              options: [
+                `$${ans}$`,
+                `$\\frac{1}{\\sqrt{${a}x + ${c}}}$`,
+                `$\\frac{${2 * a}}{\\sqrt{${a}x + ${c}}}$`,
+                `$${a}\\sqrt{${a}x + ${c}}$`
+              ],
+              correctIdx: 0,
+              concept: '根式化为分数指数：$2(${a}x + ${c})^{1/2}$，再使用链式法则求导。',
+              steps: [
+                `将函数改写为幂形式：$f(x) = 2(${a}x + ${c})^{\\frac{1}{2}}$。`,
+                `应用链式法则：$$f'(x) = 2 \\cdot \\frac{1}{2}(${a}x + ${c})^{-\\frac{1}{2}} \\cdot \\frac{d}{dx}(${a}x + ${c})$$`,
+                `化简得：$$f'(x) = (${a}x + ${c})^{-\\frac{1}{2}} \\cdot ${a} = ${ans}$$`
+              ],
+              pitfall: '若题目指定「从基本原理 (from first principles)」求导，必须分子有理化并保留 $\\lim_{h\\to 0}$ 直到最后一步。',
+              finalAns: `$f'(x) = ${ans}$`
+            };
+          }
+        }
+
+        /* ---------------- 2. 微分进阶 (diff_adv) ---------------- */
+        if (catId === 'diff_adv') {
+          if (i <= 35) {
+            const a = (i % 5) + 2;
+            const b = (i % 4) + 2;
+            const ans = `-\\frac{${a}x}{${b}y}`;
+            return {
+              topic: '隐函数求导 (Implicit Differentiation)',
+              prompt: `已知曲线方程为 $${a}x^2 + ${b}y^2 = 12$，求 $\\frac{dy}{dx}$。`,
+              options: [
+                `$${ans}$`,
+                `$\\frac{${a}x}{${b}y}$`,
+                `$-\\frac{${b}y}{${a}x}$`,
+                `$-\\frac{${2 * a}x}{${b}}$`
+              ],
+              correctIdx: 0,
+              concept: '隐函数求导：将 $y$ 视为 $x$ 的函数，对含 $y$ 的项求导时应用链式法则乘以 $\\frac{dy}{dx}$。',
+              steps: [
+                `方程两边同时对 $x$ 求导：$$\\frac{d}{dx}(${a}x^2) + \\frac{d}{dx}(${b}y^2) = \\frac{d}{dx}(12)$$`,
+                `得到：$$${2 * a}x + ${2 * b}y\\frac{dy}{dx} = 0$$`,
+                `移项并化简公因数 $2$：$$\\frac{dy}{dx} = -\\frac{${2 * a}x}{${2 * b}y} = ${ans}$$`
+              ],
+              pitfall: '方程右边常数 $12$ 求导后为 $0$，切勿忘记求导而保留 $12$。',
+              finalAns: `$\\frac{dy}{dx} = ${ans}$`
+            };
+          } else if (i <= 75) {
+            const k = ((i - 35) % 6) + 2;
+            const ans = `x^{${k}x}\\cdot ${k}(1 + \\ln x)`;
+            return {
+              topic: '对数求导法 (Logarithmic Differentiation)',
+              prompt: `若 $y = x^{${k}x}$ ($x > 0$)，求 $\\frac{dy}{dx}$。`,
+              options: [
+                `$${ans}$`,
+                `$${k}x \\cdot x^{${k}x - 1}$`,
+                `$${k}x^{${k}x}\\ln x$`,
+                `$x^{${k}x}(1 + ${k}\\ln x)$`
+              ],
+              correctIdx: 0,
+              concept: '底数与指数均含变量 $x$ 时，先两边取自然对数 $\\ln y$，再隐函数求导。',
+              steps: [
+                `两边取自然对数：$$\\ln y = \\ln(x^{${k}x}) = ${k}x \\ln x$$`,
+                `两边对 $x$ 求导（右侧用乘积法则）：$$\\frac{1}{y}\\frac{dy}{dx} = ${k}\\ln x + ${k}x \\cdot \\frac{1}{x} = ${k}(1 + \\ln x)$$`,
+                `两边同乘 $y = x^{${k}x}$：$$\\frac{dy}{dx} = ${ans}$$`
+              ],
+              pitfall: '切忌套用幂函数公式得出 ${k}x \\cdot x^{${k}x-1}$，因为指数不是常数！',
+              finalAns: `$\\frac{dy}{dx} = ${ans}$`
+            };
+          } else {
+            // Hard: Second-order differential identity y'' - 2ay' + (a^2+b^2)y = 0
+            const a = ((i - 75) % 4) + 1;
+            const b = ((i - 75) % 3) + 2;
+            const p = 2 * a;
+            const q = a * a + b * b;
+            return {
+              topic: '高阶导数与微分恒等式 (DSE M2 经典证明型)',
+              prompt: `已知 $y = e^{${a}x}\\cos(${b}x)$ 满足恒等式 $\\frac{d^2y}{dx^2} - p\\frac{dy}{dx} + qy = 0$，求常数 $p$ 与 $q$ 的值。`,
+              options: [
+                `$p = ${p},\\; q = ${q}$`,
+                `$p = ${a},\\; q = ${b * b}$`,
+                `$p = -${p},\\; q = ${q}$`,
+                `$p = ${p},\\; q = ${a * a - b * b}$`
+              ],
+              correctIdx: 0,
+              concept: '特征方程法或直接求出一阶、二阶导数代入消元（利用 $y = e^{ax}\\cos bx$ 替换简化）。',
+              steps: [
+                `求一阶导数：$y' = ${a}e^{${a}x}\\cos(${b}x) - ${b}e^{${a}x}\\sin(${b}x) = ${a}y - ${b}e^{${a}x}\\sin(${b}x)$。`,
+                `再对 $x$ 求导得二阶导数：$$y'' = ${a}y' - ${b}\\left[${a}e^{${a}x}\\sin(${b}x) + ${b}e^{${a}x}\\cos(${b}x)\\right]$$`,
+                `由第一步知 $-${b}e^{${a}x}\\sin(${b}x) = y' - ${a}y$，代入上式：$$y'' = ${a}y' + ${a}(y' - ${a}y) - ${b * b}y = ${p}y' - ${q}y$$`,
+                `移项即得 $y'' - ${p}y' + ${q}y = 0$，故 $p = ${p},\\; q = ${q}$。`
+              ],
+              pitfall: '直接展开 $y\'\'$ 计算量较大，技巧在于用 $y$ 和 $y\'$ 表达出 $e^{ax}\\sin bx$ 后整体代入，既快又不易算错符号。',
+              finalAns: `$p = ${p},\\; q = ${q}$`
+            };
+          }
+        }
+
+        /* ---------------- 3. 微分应用题 (diff_app) ---------------- */
+        if (catId === 'diff_app') {
+          if (i <= 35) {
+            const a = (i % 5) + 1;
+            const x0 = (i % 3) + 1;
+            const y0 = a * x0 * x0 + 2;
+            const slope = 2 * a * x0;
+            const c = y0 - slope * x0;
+            const ans = `y = ${slope}x ${constTex(c)}`;
+            return {
+              topic: '曲线切线方程 (Equation of Tangent)',
+              prompt: `求曲线 $y = ${a}x^2 + 2$ 在点 $(${x0}, ${y0})$ 处的切线方程。`,
+              options: [
+                `$${ans}$`,
+                `$y = -${fracTex(1, slope)}x + ${fracTex(slope * y0 + x0, slope)}$`,
+                `$y = ${a * x0}x ${constTex(y0 - a * x0 * x0)}$`,
+                `$y = ${slope}x + ${y0}$`
+              ],
+              correctIdx: 0,
+              concept: '切线斜率 $m_T = \\left.\\frac{dy}{dx}\\right|_{x=x_0}$，再利用点斜式 $y - y_0 = m_T(x - x_0)$。',
+              steps: [
+                `求导得任意点切线斜率函数：$\\frac{dy}{dx} = ${2 * a}x$。`,
+                `代入 $x = ${x0}$ 得切线斜率：$m_T = ${2 * a}(${x0}) = ${slope}$。`,
+                `由点斜式得切线方程：$$y - ${y0} = ${slope}(x - ${x0}) \\implies ${ans}$$`
+              ],
+              pitfall: '若题目问的是「法线 (Normal)」方程，则法线斜率为 $m_N = -\\frac{1}{m_T}$。',
+              finalAns: `$${ans}$`
+            };
+          } else if (i <= 75) {
+            // Optimization: open-top square base box with fixed volume V = 4 * a^3
+            const a = ((i - 35) % 5) + 2; // optimal base side = 2a, height = a
+            const side = 2 * a;
+            const V = side * side * a; // 4a^3
+            const minArea = side * side + 4 * side * a; // 4a^2 + 8a^2 = 12a^2
+            return {
+              topic: '几何最值优化 (无盖长方体盒)',
+              prompt: `欲制作一个底面为正方形的无盖长方体水箱，使其容积固定为 $${V}\\text{ m}^3$。求所需铁皮的最小总表面积。`,
+              options: [
+                `$${minArea}\\text{ m}^2$`,
+                `$${6 * side * side}\\text{ m}^2$`,
+                `$${8 * a * a}\\text{ m}^2$`,
+                `$${16 * a * a}\\text{ m}^2$`
+              ],
+              correctIdx: 0,
+              concept: '设底边长为 $x$，高为 $h$，由体积约束 $x^2 h = V$ 消去 $h$，将表面积 $S(x)$ 化为一元函数求极小值。',
+              steps: [
+                `设底面边长为 $x\\text{ m}$，高为 $h\\text{ m}$，则 $x^2 h = ${V} \\implies h = \\frac{${V}}{x^2}$。`,
+                `无盖水箱表面积：$S(x) = x^2 + 4xh = x^2 + \\frac{${4 * V}}{x}$ ($x > 0$)。`,
+                `求导令 $S'(x) = 0$：$$S'(x) = 2x - \\frac{${4 * V}}{x^2} = 0 \\implies x^3 = ${2 * V} = ${side}^3 \\implies x = ${side}$$`,
+                `检验二阶导数：$S''(${side}) = 2 + \\frac{${8 * V}}{${side}^3} > 0$，确为极小值。`,
+                `最小表面积：$S(${side}) = ${side}^2 + \\frac{${4 * V}}{${side}} = ${minArea}\\text{ m}^2$。`
+              ],
+              pitfall: 'DSE M2 应用题中，求出驻点后<strong>必须用二阶导数或一阶导数符号表验证确为极小值/极大值</strong>，否则会扣 1 分验证分！',
+              finalAns: `$${minArea}\\text{ m}^2$`
+            };
+          } else {
+            // Hard: Cylinder inscribed in a sphere of radius R
+            const k = ((i - 75) % 4) + 1;
+            const R = k * 3; // R = 3k, optimal height = 2R/sqrt(3) = 2k*sqrt(3)
+            const hOpt = `${2 * k}\\sqrt{3}`;
+            return {
+              topic: '球内接圆柱最大体积问题',
+              prompt: `将一个正圆柱内接于半径为 $${R}\\text{ cm}$ 的球体内。当圆柱体积达到最大值时，求圆柱的高 $h$。`,
+              options: [
+                `$${hOpt}\\text{ cm}$`,
+                `$${R}\\sqrt{2}\\text{ cm}$`,
+                `$${R}\\text{ cm}$`,
+                `$${fracTex(4 * R, 3)}\\text{ cm}$`
+              ],
+              correctIdx: 0,
+              concept: '利用球心到圆柱底面圆心的距离为 $\\frac{h}{2}$，由勾股定理建立几何约束 $r^2 + \\left(\\frac{h}{2}\\right)^2 = R^2$。',
+              steps: [
+                `设圆柱底半径为 $r$，高为 $h$。由球体对称性得 $r^2 + \\frac{h^2}{4} = ${R}^2 \\implies r^2 = ${R * R} - \\frac{h^2}{4}$。`,
+                `圆柱体积：$V(h) = \\pi r^2 h = \\pi\\left(${R * R}h - \\frac{h^3}{4}\\right)$ ($0 < h < ${2 * R}$)。`,
+                `求导令 $V'(h) = 0$：$$V'(h) = \\pi\\left(${R * R} - \\frac{3h^2}{4}\\right) = 0 \\implies h^2 = \\frac{${4 * R * R}}{3} \\implies h = \\frac{${2 * R}}{\\sqrt{3}} = ${hOpt}$$`,
+                `因 $V''(${hOpt}) = -\\frac{3\\pi}{2}h < 0$，故此时体积最大。`
+              ],
+              pitfall: '注意圆柱的总高是 $h$，而直角三角形的竖直直角边是 $\\frac{h}{2}$，切勿写成 $r^2 + h^2 = R^2$。',
+              finalAns: `$${hOpt}\\text{ cm}$`
+            };
+          }
+        }
+
+        /* ---------------- 4. 变率专项 (rate) ---------------- */
+        if (catId === 'rate') {
+          if (i <= 35) {
+            const r0 = (i % 5) + 2;
+            const dr = (i % 3) + 2;
+            const ans = 4 * r0 * r0 * dr;
+            return {
+              topic: '球体膨胀变率 (Expanding Sphere)',
+              prompt: `一气球呈球形膨胀，其半径以每秒 $${dr}\\text{ cm}$ 的恒定速率增加。当半径为 $${r0}\\text{ cm}$ 时，求气球体积的增加速率。`,
+              options: [
+                `$${ans}\\pi\\text{ cm}^3/\\text{s}$`,
+                `$${8 * r0 * dr}\\pi\\text{ cm}^3/\\text{s}$`,
+                `$${fracTex(4, 3)}\\pi (${r0})^3\\text{ cm}^3/\\text{s}$`,
+                `$${2 * r0 * dr}\\pi\\text{ cm}^3/\\text{s}$`
+              ],
+              correctIdx: 0,
+              concept: '球体体积公式 $V = \\frac{4}{3}\\pi r^3$，结合链式变率法则 $\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}$。',
+              steps: [
+                `已知 $\\frac{dr}{dt} = ${dr}$，球体体积 $V = \\frac{4}{3}\\pi r^3$。`,
+                `对时间 $t$ 求导：$$\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$$`,
+                `代入 $r = ${r0}$ 与 $\\frac{dr}{dt} = ${dr}$：$$\\frac{dV}{dt} = 4\\pi (${r0})^2 (${dr}) = ${ans}\\pi\\text{ cm}^3/\\text{s}$$`
+              ],
+              pitfall: '务必在完成求导 $\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$ 之后，再代入瞬时值 $r = ${r0}$，切勿先代数字再求导！',
+              finalAns: `$${ans}\\pi\\text{ cm}^3/\\text{s}$`
+            };
+          } else if (i <= 75) {
+            // Inverted cone water tank
+            const R = ((i - 35) % 4) + 3; // 3..6
+            const H = 2 * R; // R/H = 1/2
+            const h0 = ((i - 35) % 3) + 2; // 2..4
+            const dV = ((i - 35) % 4) + 2; // 2..5
+            // r = (R/H)h = 0.5h -> V = 1/3 pi (0.25 h^2) h = pi/12 h^3 -> dV/dt = pi/4 h^2 dh/dt -> dh/dt = 4*dV / (pi * h0^2)
+            const ansTex = `\\frac{${4 * dV}}{${h0 * h0}\\pi}`;
+            const simplified = fracTex(4 * dV, h0 * h0);
+            const finalRate = simplified.includes('\\frac')
+              ? simplified.replace('}', `\\pi}`)
+              : `\\frac{${simplified}}{\\pi}`;
+            return {
+              topic: '倒圆锥容器注水变率 (Conical Tank)',
+              svgType: 'cone_water',
+              svgParams: { R, H },
+              prompt: `一个底半径为 $${R}\\text{ cm}$、高为 $${H}\\text{ cm}$ 的倒置正圆锥形容器（顶点向下），正以 $${dV}\\text{ cm}^3/\\text{s}$ 的速率注入水。当水深为 $${h0}\\text{ cm}$ 时，求水面上升的速率。`,
+              options: [
+                `$${finalRate}\\text{ cm/s}$`,
+                `$${fracTex(dV, R * R)}\\pi\\text{ cm/s}$`,
+                `$\\frac{${dV}}{${h0 * h0}\\pi}\\text{ cm/s}$`,
+                `$${fracTex(3 * dV, h0 * h0)}\\text{ cm/s}$`
+              ],
+              correctIdx: 0,
+              concept: '利用相似三角形消去水半径 $r$：$\\frac{r}{h} = \\frac{R}{H}$，将体积 $V$ 表示为仅含水深 $h$ 的一元函数。',
+              steps: [
+                `由相似三角形得 $\\frac{r}{h} = \\frac{${R}}{${H}} = \\frac{1}{2} \\implies r = \\frac{h}{2}$。`,
+                `水的体积：$V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi\\left(\\frac{h}{2}\\right)^2 h = \\frac{\\pi}{12}h^3$。`,
+                `两边对 $t$ 求导：$$\\frac{dV}{dt} = \\frac{\\pi}{4}h^2 \\frac{dh}{dt}$$`,
+                `代入 $\\frac{dV}{dt} = ${dV}$ 与 $h = ${h0}$：$$\\frac{dh}{dt} = \\frac{4(${dV})}{\\pi(${h0})^2} = ${finalRate}\\text{ cm/s}$$`
+              ],
+              pitfall: '圆锥注水问题中，$r$ 和 $h$ 都在随时间变化，直接对 $\\frac{1}{3}\\pi r^2 h$ 求导会出现两个未知变率，必须先用相似比消去 $r$。',
+              finalAns: `$${finalRate}\\text{ cm/s}$`
+            };
+          } else {
+            // Hard: Sliding ladder
+            // Triples: (3,4,5), (6,8,10), (5,12,13)
+            const triples = [[3, 4, 5], [6, 8, 10], [5, 12, 13]];
+            const [x0, y0, L] = triples[(i - 75) % 3];
+            const dx = ((i - 75) % 3) + 1;
+            const dyTex = `-${fracTex(x0 * dx, y0)}`;
+            return {
+              topic: '墙角滑梯模型 (Sliding Ladder)',
+              svgType: 'ladder',
+              svgParams: { L },
+              prompt: `一根长 $${L}\\text{ m}$ 的梯子斜靠在垂直墙壁上。若梯子底端沿水平地面以 $${dx}\\text{ m/s}$ 的速率远离墙角滑动，当底端距离墙角 $${x0}\\text{ m}$ 时，求梯子顶端沿墙壁下滑的速率（以负数表示高度变化率）。`,
+              options: [
+                `$${dyTex}\\text{ m/s}$`,
+                `$-${dx}\\text{ m/s}$`,
+                `$-${fracTex(y0 * dx, x0)}\\text{ m/s}$`,
+                `$${fracTex(x0 * dx, L)}\\text{ m/s}$`
+              ],
+              correctIdx: 0,
+              concept: '建立勾股定理方程 $x^2 + y^2 = L^2$，两边同时对时间 $t$ 隐函数求导。',
+              steps: [
+                `设底端距墙 $x\\text{ m}$，顶端离地 $y\\text{ m}$，由勾股定理得 $x^2 + y^2 = ${L}^2$。`,
+                `当 $x = ${x0}$ 时，瞬时高度 $y = \\sqrt{${L}^2 - ${x0}^2} = ${y0}\\text{ m}$。`,
+                `方程两边对 $t$ 求导：$$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0 \\implies \\frac{dy}{dt} = -\\frac{x}{y}\\frac{dx}{dt}$$`,
+                `代入数值：$$\\frac{dy}{dt} = -\\frac{${x0}}{${y0}}(${dx}) = ${dyTex}\\text{ m/s}$$`
+              ],
+              pitfall: '注意题目问的是「变化率 $\\frac{dy}{dt}$」（带负号）还是「下滑速率的大小」（正值），阅读审题需仔细。',
+              finalAns: `$${dyTex}\\text{ m/s}$`
+            };
+          }
+        }
+
+        /* ---------------- 5. 不定积分 (indef_int) ---------------- */
+        if (catId === 'indef_int') {
+          if (i <= 35) {
+            const a = (i % 5) + 2;
+            const b = (i % 4) + 1;
+            const n = (i % 4) + 3;
+            const ans = `\\frac{(${a}x + ${b})^{${n + 1}}}{${a * (n + 1)}} + C`;
+            return {
+              topic: '线性复合幂函数积分',
+              prompt: `求不定积分 $\\int (${a}x + ${b})^{${n}} \\, dx$。`,
+              options: [
+                `$${ans}$`,
+                `$\\frac{(${a}x + ${b})^{${n + 1}}}{${n + 1}} + C$`,
+                `$${a}(${a}x + ${b})^{${n + 1}} + C$`,
+                `$\\frac{(${a}x + ${b})^{${n - 1}}}{${a * (n - 1)}} + C$`
+              ],
+              correctIdx: 0,
+              concept: '线性代换公式：$\\int (ax+b)^n \\, dx = \\frac{(ax+b)^{n+1}}{a(n+1)} + C$（别忘除以 $x$ 的系数 $a$！）。',
+              steps: [
+                `设 $u = ${a}x + ${b}$，则 $du = ${a}\\,dx \\implies dx = \\frac{1}{${a}}du$。`,
+                `$$\\int (${a}x + ${b})^{${n}} \\, dx = \\frac{1}{${a}} \\int u^{${n}} \\, du = \\frac{1}{${a}} \\cdot \\frac{u^{${n + 1}}}{${n + 1}} + C$$`,
+                `代回 $u = ${a}x + ${b}$ 得：$$${ans}$$`
+              ],
+              pitfall: '不定积分末尾<strong>必须加上积分常数 $+ C$</strong>，在 DSE M2 评分标准中漏写 $+ C$ 会被扣除答案分！',
+              finalAns: `$${ans}$`
+            };
+          } else if (i <= 75) {
+            // u-sub: int x * e^(a x^2) dx or int x / (x^2 + a) dx
+            const a = ((i - 35) % 6) + 2;
+            if (i % 2 === 0) {
+              const ans = `\\frac{1}{${2 * a}}e^{${a}x^2} + C`;
+              return {
+                topic: '换元积分法 (u-Substitution)',
+                prompt: `求 $\\int x e^{${a}x^2} \\, dx$。`,
+                options: [
+                  `$${ans}$`,
+                  `$e^{${a}x^2} + C$`,
+                  `$\\frac{1}{2}x^2 e^{${a}x^2} + C$`,
+                  `$${2 * a}e^{${a}x^2} + C$`
+                ],
+                correctIdx: 0,
+                concept: '观察到指数部分 ${a}x^2$ 的导数为 ${2 * a}x$，与被积函数中的 $x$ 成正比，适合设 $u = ${a}x^2$。',
+                steps: [
+                  `设 $u = ${a}x^2$，则 $du = ${2 * a}x\\,dx \\implies x\\,dx = \\frac{1}{${2 * a}}du$。`,
+                  `$$\\int x e^{${a}x^2} \\, dx = \\frac{1}{${2 * a}}\\int e^u \\, du = \\frac{1}{${2 * a}}e^u + C$$`,
+                  `代回 $u = ${a}x^2$：$$${ans}$$`
+                ],
+                pitfall: '微分与积分系数方向相反：求导是乘以 ${2 * a}$，积分是除以 ${2 * a}$。',
+                finalAns: `$${ans}$`
+              };
+            } else {
+              const b = ((i - 35) % 5) + 1;
+              const ans = `\\frac{1}{2}\\ln(x^2 + ${b}) + C`;
+              return {
+                topic: '对数型换元积分 $\\int \\frac{f\'(x)}{f(x)}dx$',
+                prompt: `求 $\\int \\frac{x}{x^2 + ${b}} \\, dx$。`,
+                options: [
+                  `$${ans}$`,
+                  `$\\ln(x^2 + ${b}) + C$`,
+                  `$\\frac{1}{${b}}\\tan^{-1}\\left(\\frac{x}{\\sqrt{${b}}}\\right) + C$`,
+                  `$-\\frac{1}{2(x^2 + ${b})^2} + C$`
+                ],
+                correctIdx: 0,
+                concept: '分母 $x^2 + ${b} > 0$ 恒正，且其导数为 $2x$，利用 $\\int \\frac{u\'}{u}dx = \\ln|u| + C$。',
+                steps: [
+                  `设 $u = x^2 + ${b}$，则 $du = 2x\\,dx \\implies x\\,dx = \\frac{1}{2}du$。`,
+                  `$$\\int \\frac{x}{x^2 + ${b}} \\, dx = \\frac{1}{2}\\int \\frac{1}{u}\\,du = \\frac{1}{2}\\ln|u| + C$$`,
+                  `因 $x^2 + ${b} > 0$，可去绝对值号得：$$${ans}$$`
+                ],
+                pitfall: '注意分子有 $x$ 时用对数换元；若分子仅为常数 $1$（即 $\\int \\frac{1}{x^2+a^2}dx$），才用三角代换 $x=a\\tan\\theta$。',
+                finalAns: `$${ans}$`
+              };
+            }
+          } else {
+            // Hard: Integration by parts int x * e^(kx) dx or int x * cos(kx) dx
+            const k = ((i - 75) % 4) + 2;
+            const ans = `\\frac{x e^{${k}x}}{${k}} - \\frac{e^{${k}x}}{${k * k}} + C`;
+            return {
+              topic: '分部积分法 (Integration by Parts)',
+              prompt: `利用分部积分法，求 $\\int x e^{${k}x} \\, dx$。`,
+              options: [
+                `$${ans}$`,
+                `$\\frac{x e^{${k}x}}{${k}} + \\frac{e^{${k}x}}{${k * k}} + C$`,
+                `$x e^{${k}x} - e^{${k}x} + C$`,
+                `$\\frac{x^2 e^{${k}x}}{2${k}} + C$`
+              ],
+              correctIdx: 0,
+              concept: '根据 LIATE 原则，选代数项 $u = x$，指数项 $dv = e^{${k}x}dx$，套用 $\\int u\\,dv = uv - \\int v\\,du$。',
+              steps: [
+                `设 $u = x$，$dv = e^{${k}x}\\,dx$，则 $du = dx$，$v = \\frac{1}{${k}}e^{${k}x}$。`,
+                `代入分部积分公式：$$\\int x e^{${k}x}\\,dx = \\frac{x e^{${k}x}}{${k}} - \\int \\frac{1}{${k}}e^{${k}x}\\,dx$$`,
+                `完成剩余积分：$$= ${ans}$$`
+              ],
+              pitfall: '第二项积分前有负号，再积分一次 $\\frac{1}{${k}}e^{${k}x}$ 又产生一个 $\\frac{1}{${k}}$，分母变为 ${k * k}。',
+              finalAns: `$${ans}$`
+            };
+          }
+        }
+
+        /* ---------------- 6. 定积分 (def_int) ---------------- */
+        if (catId === 'def_int') {
+          if (i <= 35) {
+            const b = (i % 4) + 1;
+            const a = (i % 3) + 1;
+            // int_0^b (3a x^2 + 2) dx = a b^3 + 2b
+            const val = a * Math.pow(b, 3) + 2 * b;
+            return {
+              topic: '牛顿-莱布尼茨基本定积分',
+              prompt: `计算定积分 $\\int_0^{${b}} (${3 * a}x^2 + 2) \\, dx$ 的值。`,
+              options: [
+                `$${val}$`,
+                `$${a * Math.pow(b, 3)}$`,
+                `$${6 * a * b}$`,
+                `$${val + 2}$`
+              ],
+              correctIdx: 0,
+              concept: '微积分基本定理：$\\int_a^b f(x)\\,dx = [F(x)]_a^b = F(b) - F(a)$，定积分结果为一实数（无需加 $+C$）。',
+              steps: [
+                `求原函数：$F(x) = ${a}x^3 + 2x$。`,
+                `代入上下限：$$\\left[${a}x^3 + 2x\\right]_0^{${b}} = (${a}\\cdot ${b}^3 + 2\\cdot ${b}) - 0 = ${val}$$`
+              ],
+              pitfall: '定积分计算结果是一个具体数值，千万不要在后面多此一举加 $+ C$。',
+              finalAns: `$${val}$`
+            };
+          } else if (i <= 75) {
+            // Odd/Even symmetry: int_{-a}^a (k x^3 + m x^2) dx = 2 * m * a^3 / 3
+            const a = ((i - 35) % 3) + 1; // 1, 2, 3
+            const cOdd = ((i - 35) % 5) + 2;
+            const cEven = 3 * (((i - 35) % 4) + 1); // multiple of 3 for clean integer
+            const ans = 2 * (cEven / 3) * Math.pow(a, 3);
+            return {
+              topic: '奇偶函数对称区间定积分',
+              prompt: `计算 $\\int_{-${a}}^{${a}} (${cOdd}x^3 + ${cEven}x^2) \\, dx$。`,
+              options: [
+                `$${ans}$`,
+                `$0$`,
+                `$${ans / 2}$`,
+                `$${ans + 2 * cOdd * Math.pow(a, 4) / 4}$`
+              ],
+              correctIdx: 0,
+              concept: '在对称区间 $[-a, a]$ 上：奇函数积分 $= 0$，偶函数积分 $= 2\\int_0^a f(x)\\,dx$。',
+              steps: [
+                `拆分为奇函数与偶函数两部分：$$\\int_{-${a}}^{${a}} ${cOdd}x^3\\,dx + \\int_{-${a}}^{${a}} ${cEven}x^2\\,dx$$`,
+                `因 $g(x) = ${cOdd}x^3$ 为奇函数，故第一项为 $0$；$h(x) = ${cEven}x^2$ 为偶函数：`,
+                `$$\\text{原式} = 0 + 2\\int_0^{${a}} ${cEven}x^2\\,dx = 2\\left[${cEven / 3}x^3\\right]_0^{${a}} = ${ans}$$`
+              ],
+              pitfall: '应用奇偶性前，务必先确认积分区间是否为关于原点对称的 $[-a, a]$！',
+              finalAns: `$${ans}$`
+            };
+          } else {
+            // Hard: King's property int_0^(pi/2) sin^n x / (sin^n x + cos^n x) dx = pi/4
+            const n = ((i - 75) % 5) + 2;
+            return {
+              topic: 'King\'s Property 区间再现性质 (DSE M2 必考技巧)',
+              prompt: `利用性质 $\\int_0^a f(x)\\,dx = \\int_0^a f(a-x)\\,dx$，求 $\\int_0^{\\frac{\\pi}{2}} \\frac{\\sin^{${n}} x}{\\sin^{${n}} x + \\cos^{${n}} x} \\, dx$ 的值。`,
+              options: [
+                `$\\frac{\\pi}{4}$`,
+                `$\\frac{\\pi}{2}$`,
+                `$1$`,
+                `$\\frac{\\pi}{${2 * n}}$`
+              ],
+              correctIdx: 0,
+              concept: '设原积分为 $I$，作代换 $u = \\frac{\\pi}{2} - x$，利用 $\\sin(\\frac{\\pi}{2}-x) = \\cos x$ 与原式相加得 $2I = \\int_0^{\\pi/2} 1\\,dx$。',
+              steps: [
+                `设 $I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin^{${n}} x}{\\sin^{${n}} x + \\cos^{${n}} x} \\, dx$。`,
+                `应用 $\\int_0^a f(x)dx = \\int_0^a f(a-x)dx$ 及诱导公式 $\\sin(\\frac{\\pi}{2}-x)=\\cos x$：$$I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\cos^{${n}} x}{\\cos^{${n}} x + \\sin^{${n}} x} \\, dx$$`,
+                `将两式相加：$$2I = \\int_0^{\\frac{\\pi}{2}} \\frac{\\sin^{${n}} x + \\cos^{${n}} x}{\\sin^{${n}} x + \\cos^{${n}} x} \\, dx = \\int_0^{\\frac{\\pi}{2}} 1 \\, dx = \\frac{\\pi}{2}$$`,
+                `故 $I = \\frac{\\pi}{4}$。`
+              ],
+              pitfall: '切勿尝试用万能公式或强行积分 $\\sin^n x$，该题型在 DSE M2 卷中专门考核对称代换相加消去分母的技巧。',
+              finalAns: `$\\frac{\\pi}{4}$`
+            };
+          }
+        }
+
+        /* ---------------- 7. 面积与旋转体体积 (area_vol) ---------------- */
+        if (catId === 'area_vol') {
+          if (i <= 35) {
+            const b = (i % 4) + 2; // 2..5
+            const a = 3 * (((i % 3) + 1)); // 3, 6, 9
+            // Area under y = a x (b - x) from 0 to b: a [b/2 x^2 - 1/3 x^3]_0^b = a b^3 / 6
+            const ansTex = fracTex(a * Math.pow(b, 3), 6);
+            return {
+              topic: '抛物线与 x 轴围成之面积',
+              svgType: 'area_parabola',
+              svgParams: { b },
+              prompt: `求曲线 $y = ${a}x(${b} - x)$ 与 $x$ 轴所围成封闭区域的面积。`,
+              options: [
+                `$${ansTex}$`,
+                `$${fracTex(a * Math.pow(b, 3), 3)}$`,
+                `$${fracTex(a * Math.pow(b, 2), 2)}$`,
+                `$${fracTex(a * Math.pow(b, 3), 6)}\\pi$`
+              ],
+              correctIdx: 0,
+              concept: '先求曲线与 $x$ 轴交点确定积分上下限，因区间内 $y \\ge 0$，面积 $A = \\int_0^b y\\,dx$。',
+              steps: [
+                `令 $y = 0$，得交点 $x = 0$ 及 $x = ${b}$。`,
+                `在 $[0, ${b}]$ 上 $y \\ge 0$，故面积为：$$A = \\int_0^{${b}} (${a * b}x - ${a}x^2)\\,dx = \\left[${fracTex(a * b, 2)}x^2 - ${a / 3}x^3\\right]_0^{${b}}$$`,
+                `代入上限 $x = ${b}$ 计算得：$$A = ${ansTex}$$`
+              ],
+              pitfall: '计算面积时答案<strong>不要乘 $\\pi$</strong>，只有计算旋转体体积时才需要乘 $\\pi$！',
+              finalAns: `$${ansTex}$`
+            };
+          } else if (i <= 75) {
+            // Volume of revolution around x-axis: y = k * sqrt(x) from x=0 to x=b
+            const k = ((i - 35) % 4) + 1;
+            const b = ((i - 35) % 4) + 2;
+            // V = pi int_0^b k^2 x dx = pi * k^2 * b^2 / 2
+            const coeff = fracTex(k * k * b * b, 2);
+            return {
+              topic: '绕 x 轴旋转体体积 (Disc Method)',
+              svgType: 'solid_rev',
+              svgParams: { b },
+              prompt: `将曲线 $y = ${k === 1 ? '' : k}\\sqrt{x}$、$x$ 轴及直线 $x = ${b}$ 所围成的区域绕 $x$ 轴旋转一周，求所得旋转体的体积。`,
+              options: [
+                `$${coeff}\\pi$`,
+                `$${fracTex(2 * k * Math.pow(b, 1.5), 3)}\\pi$`,
+                `$${coeff}$`,
+                `$${k * k * b * b}\\pi$`
+              ],
+              correctIdx: 0,
+              concept: '圆盘法 (Disc Method)：绕 $x$ 轴旋转的体积公式为 $V = \\pi \\int_a^b y^2 \\, dx$。',
+              steps: [
+                `由 $y = ${k === 1 ? '' : k}\\sqrt{x}$ 得 $y^2 = ${k * k}x$。`,
+                `代入绕 $x$ 轴体积公式：$$V = \\pi \\int_0^{${b}} ${k * k}x \\, dx = \\pi \\left[${fracTex(k * k, 2)}x^2\\right]_0^{${b}}$$`,
+                `化简得：$$V = ${coeff}\\pi$$`
+              ],
+              pitfall: '记住公式中是 $y^2$ 而不是 $y$，很多同学直接积 $\\sqrt{x}$ 忘记平方！',
+              finalAns: `$${coeff}\\pi$`
+            };
+          } else {
+            // Hard: Washer method between y = x and y = x^2 / a on [0, a]
+            const a = ((i - 75) % 3) + 1; // 1, 2, 3 -> V = pi int_0^a (x^2 - x^4/a^2) dx = pi (a^3/3 - a^3/5) = 2 a^3 / 15 pi
+            const ansCoeff = fracTex(2 * Math.pow(a, 3), 15);
+            return {
+              topic: '双曲线垫圈法体积 (Washer Method)',
+              svgType: 'solid_rev',
+              svgParams: { b: a },
+              prompt: `求直线 $y = x$ 与抛物线 $y = ${a === 1 ? 'x^2' : `\\frac{x^2}{${a}}`}$ 所围成的封闭区域绕 $x$ 轴旋转一周所得的体积。`,
+              options: [
+                `$${ansCoeff}\\pi$`,
+                `$${fracTex(Math.pow(a, 3), 30)}\\pi$`,
+                `$${fracTex(Math.pow(a, 3), 6)}\\pi$`,
+                `$${fracTex(4 * Math.pow(a, 3), 15)}\\pi$`
+              ],
+              correctIdx: 0,
+              concept: '垫圈法 (Washer Method)：$V = \\pi \\int_a^b (y_{\\text{外}}^2 - y_{\\text{内}}^2)\\,dx$。',
+              steps: [
+                `联立 $x = ${a === 1 ? 'x^2' : `\\frac{x^2}{${a}}`}$ 求交点，得 $x = 0$ 与 $x = ${a}$。`,
+                `在 $[0, ${a}]$ 内，直线 $y = x$ 位于抛物线上方（外半径 $R = x$，内半径 $r = ${a === 1 ? 'x^2' : `\\frac{x^2}{${a}}`}$）。`,
+                `$$V = \\pi \\int_0^{${a}} \\left(x^2 - ${a === 1 ? 'x^4' : `\\frac{x^4}{${a * a}}`}\\right)dx = \\pi\\left[\\frac{x^3}{3} - ${a === 1 ? '\\frac{x^5}{5}' : `\\frac{x^5}{${5 * a * a}}`}\\right]_0^{${a}} = ${ansCoeff}\\pi$$`
+              ],
+              pitfall: '必须先分别平方再相减（$R^2 - r^2$），切不可写成 $(R - r)^2$！',
+              finalAns: `$${ansCoeff}\\pi$`
+            };
+          }
+        }
+      }
+
+      // Shuffle options deterministically based on question index so correct answer isn't always A
+      function getPreparedQuestion(catId, i) {
+        const raw = generateQuestion(catId, i);
+        const shift = (i * 3 + catId.length) % 4;
+        const shuffled = [];
+        for (let idx = 0; idx < 4; idx++) {
+          shuffled.push(raw.options[(idx + shift) % 4]);
+        }
+        const newCorrectIdx = (4 - shift) % 4;
+        return { ...raw, options: shuffled, correctIdx: newCorrectIdx };
+      }
+
+      let currentCatId = 'diff_basic';
+      let currentQIndex = 1; // 1..100
+      let currentDiffFilter = 'all';
+
+      function initPracticeModule() {
+        const catTabsEl = document.getElementById('categoryTabs');
+        catTabsEl.innerHTML = CATEGORIES.map(cat => `
+          <button data-cat="${cat.id}" class="cat-tab-btn text-left p-2.5 rounded-xl border transition cursor-pointer ${cat.id === currentCatId ? 'bg-indigo-900 text-white border-indigo-900 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+            <div class="font-bold text-xs sm:text-sm truncate">${cat.name}</div>
+            <div id="catCount_${cat.id}" class="text-[11px] opacity-80 mt-0.5">0 / 100 题</div>
+          </button>
+        `).join('');
+
+        catTabsEl.querySelectorAll('.cat-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentCatId = btn.dataset.cat;
+            currentQIndex = 1;
+            refreshCategoryTabsUI();
+            renderQuestionGrid();
+            renderActiveQuestion();
+          });
+        });
+
+        document.querySelectorAll('.diff-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentDiffFilter = btn.dataset.diff;
+            document.querySelectorAll('.diff-filter-btn').forEach(b => {
+              b.className = 'diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/60 transition';
+            });
+            btn.className = 'diff-filter-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+            renderQuestionGrid();
+          });
+        });
+
+        document.getElementById('prevQBtn').addEventListener('click', () => {
+          if (currentQIndex > 1) {
+            currentQIndex--;
+            renderQuestionGrid();
+            renderActiveQuestion();
+          }
+        });
+
+        document.getElementById('nextQBtn').addEventListener('click', () => {
+          if (currentQIndex < 100) {
+            currentQIndex++;
+            renderQuestionGrid();
+            renderActiveQuestion();
+          }
+        });
+
+        document.getElementById('toggleSolutionBtn').addEventListener('click', () => {
+          const card = document.getElementById('solutionTeachingCard');
+          const txt = document.getElementById('toggleSolutionBtnText');
+          const isHidden = card.classList.contains('hidden');
+          if (isHidden) {
+            card.classList.remove('hidden');
+            txt.textContent = '收起名师详细教学解析';
+            renderMathIn(card);
+          } else {
+            card.classList.add('hidden');
+            txt.textContent = '展开名师详细教学解析';
+          }
+        });
+
+        document.getElementById('toggleMasteredBtn').addEventListener('click', () => {
+          const key = `${currentCatId}_${currentQIndex}`;
+          appState.mastered[key] = !appState.mastered[key];
+          saveState();
+          refreshCategoryTabsUI();
+          renderQuestionGrid();
+          updateMasteredButtonUI();
+          showToast(appState.mastered[key] ? '已标记为掌握！继续加油 💪' : '已取消掌握标记', appState.mastered[key] ? 'success' : 'info');
+        });
+
+        refreshCategoryTabsUI();
+        renderQuestionGrid();
+        renderActiveQuestion();
+      }
+
+      function refreshCategoryTabsUI() {
+        CATEGORIES.forEach(cat => {
+          let mCount = 0;
+          for (let i = 1; i <= 100; i++) {
+            if (appState.mastered[`${cat.id}_${i}`]) mCount++;
+          }
+          const countEl = document.getElementById(`catCount_${cat.id}`);
+          if (countEl) countEl.textContent = `${mCount} / 100 题`;
+
+          const btn = document.querySelector(`.cat-tab-btn[data-cat="${cat.id}"]`);
+          if (btn) {
+            btn.className = `cat-tab-btn text-left p-2.5 rounded-xl border transition cursor-pointer ${cat.id === currentCatId ? 'bg-indigo-900 text-white border-indigo-900 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}`;
+          }
+          if (cat.id === currentCatId) {
+            document.getElementById('currentCatTitle').textContent = `${cat.name} (${cat.en})`;
+            document.getElementById('currentCatSub').textContent = `${cat.desc} · 已掌握 ${mCount}/100`;
+            document.getElementById('currentCatProgressPct').textContent = `${mCount}%`;
+          }
+        });
+      }
+
+      function renderQuestionGrid() {
+        const grid = document.getElementById('questionNumberGrid');
+        let html = '';
+        for (let i = 1; i <= 100; i++) {
+          const tier = getDiffTier(i);
+          if (currentDiffFilter !== 'all' && tier.key !== currentDiffFilter) continue;
+
+          const isMastered = !!appState.mastered[`${currentCatId}_${i}`];
+          const isCurrent = i === currentQIndex;
+
+          let btnCls = 'h-8 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ';
+          if (isCurrent) {
+            btnCls += 'ring-2 ring-indigo-600 ring-offset-1 bg-indigo-900 text-white';
+          } else if (isMastered) {
+            btnCls += 'bg-indigo-600 text-white hover:bg-indigo-700';
+          } else if (tier.key === 'easy') {
+            btnCls += 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100';
+          } else if (tier.key === 'medium') {
+            btnCls += 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+          } else {
+            btnCls += 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100';
+          }
+
+          html += `<button data-qidx="${i}" class="${btnCls}">${i}</button>`;
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            currentQIndex = parseInt(b.dataset.qidx, 10);
+            renderQuestionGrid();
+            renderActiveQuestion();
+          });
+        });
+      }
+
+      function updateMasteredButtonUI() {
+        const isMastered = !!appState.mastered[`${currentCatId}_${currentQIndex}`];
+        const btn = document.getElementById('toggleMasteredBtn');
+        const icon = document.getElementById('masteredIcon');
+        const txt = document.getElementById('masteredBtnText');
+        if (isMastered) {
+          btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer';
+          icon.textContent = '☑';
+          txt.textContent = '已掌握 (点击取消)';
+        } else {
+          btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition cursor-pointer';
+          icon.textContent = '☐';
+          txt.textContent = '标记为已掌握';
+        }
+      }
+
+      function renderActiveQuestion() {
+        const q = getPreparedQuestion(currentCatId, currentQIndex);
+        const tier = getDiffTier(currentQIndex);
+
+        document.getElementById('qIndexBadge').textContent = `#${currentQIndex} / 100`;
+        const diffBadge = document.getElementById('qDiffBadge');
+        diffBadge.textContent = tier.label;
+        diffBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${tier.badgeCls}`;
+        document.getElementById('qTopicTag').textContent = q.topic;
+
+        document.getElementById('qPromptMath').innerHTML = q.prompt;
+
+        // Optional SVG Diagram
+        const svgHtml = buildProblemSvg(q.svgType, q.svgParams);
+        const stemCol = document.getElementById('qStemContainer');
+        const diagWrap = document.getElementById('qDiagramWrapper');
+        if (svgHtml) {
+          stemCol.className = 'md:col-span-7 space-y-3';
+          diagWrap.classList.remove('hidden');
+          document.getElementById('qSvgContainer').innerHTML = svgHtml;
+        } else {
+          stemCol.className = 'md:col-span-12 space-y-3';
+          diagWrap.classList.add('hidden');
+        }
+
+        // Options
+        const letters = ['A', 'B', 'C', 'D'];
+        const optGrid = document.getElementById('qOptionsGrid');
+        const feedback = document.getElementById('qFeedbackBanner');
+        feedback.classList.add('hidden');
+
+        optGrid.innerHTML = q.options.map((opt, idx) => `
+          <button data-opt="${idx}" class="q-opt-btn flex items-center gap-3 p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 bg-white text-left transition cursor-pointer">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span class="text-sm sm:text-base text-slate-900">${opt}</span>
+          </button>
+        `).join('');
+
+        optGrid.querySelectorAll('.q-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const chosen = parseInt(btn.dataset.opt, 10);
+            optGrid.querySelectorAll('.q-opt-btn').forEach((b, i) => {
+              b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+              if (i === q.correctIdx) {
+                b.classList.add('border-emerald-500', 'bg-emerald-50');
+              } else if (i === chosen && chosen !== q.correctIdx) {
+                b.classList.add('border-rose-500', 'bg-rose-50');
+              }
+            });
+
+            feedback.classList.remove('hidden');
+            if (chosen === q.correctIdx) {
+              feedback.className = 'mt-3 p-3.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200';
+              feedback.innerHTML = `✅ 回答正确！太棒了，可点击「标记为已掌握」记录进度。`;
+            } else {
+              feedback.className = 'mt-3 p-3.5 rounded-xl text-sm font-semibold bg-rose-50 text-rose-900 border border-rose-200';
+              feedback.innerHTML = `❌ 答案有误（正确选项为 <strong>${letters[q.correctIdx]}</strong>）。已为你自动展开名师详细教学解析！`;
+              document.getElementById('solutionTeachingCard').classList.remove('hidden');
+              document.getElementById('toggleSolutionBtnText').textContent = '收起名师详细教学解析';
+            }
+            renderMathIn(document.getElementById('solutionTeachingCard'));
+          });
+        });
+
+        // Populate Teaching Card (collapsed by default on new question)
+        document.getElementById('solutionTeachingCard').classList.add('hidden');
+        document.getElementById('toggleSolutionBtnText').textContent = '展开名师详细教学解析';
+        document.getElementById('solConcept').innerHTML = q.concept;
+        document.getElementById('solSteps').innerHTML = q.steps.map(s => `<div>${s}</div>`).join('');
+        document.getElementById('solPitfall').innerHTML = q.pitfall;
+        document.getElementById('solFinalAns').innerHTML = q.finalAns;
+
+        updateMasteredButtonUI();
+        renderMathIn(document.getElementById('tab-practice'));
+      }
+
+      /* ---------------------------------------------------------------------
+       * 5. TAB 3: CURVE SKETCHING 曲线描绘实验室 (100 PARAMETERIZED CURVES)
+       * --------------------------------------------------------------------- */
+      function generateCurveProblem(i) {
+        const tier = getDiffTier(i);
+
+        // 1..35: Easy — Cubic & Quartic Polynomials
+        if (i <= 35) {
+          if (i % 2 === 1) {
+            // Cubic: f(x) = x^3 - 3 a^2 x + d
+            const a = (i % 3) + 1; // 1, 2, 3
+            const d = ((i % 5) - 2) * 2; // -4..4
+            const yMax = 2 * Math.pow(a, 3) + d;
+            const yMin = -2 * Math.pow(a, 3) + d;
+            const cTerm = constTex(d);
+            return {
+              typeTag: '三次多项式函数',
+              formulaTex: `f(x) = x^3 - ${3 * a * a}x ${cTerm}`,
+              fn: x => x * x * x - 3 * a * a * x + d,
+              dfn: x => 3 * x * x - 3 * a * a,
+              d2fn: x => 6 * x,
+              xRange: [-2.4 * a, 2.4 * a],
+              yRange: [yMin - 3 * a, yMax + 3 * a],
+              vAsym: [],
+              hAsym: [],
+              oAsym: null,
+              maxPts: [{ x: -a, y: yMax, label: `极大 (${-a}, ${yMax})` }],
+              minPts: [{ x: a, y: yMin, label: `极小 (${a}, ${yMin})` }],
+              infPts: [{ x: 0, y: d, label: `拐点 (0, ${d})` }],
+              rubric: [
+                { title: '第一步：定义域与对称性', content: `定义域为全体实数 $\\mathbb{R}$。${d === 0 ? '因 $f(-x) = -f(x)$，曲线为奇函数，关于原点对称。' : '无奇偶对称性。'}` },
+                { title: '第二步：坐标轴截距', content: `令 $x = 0$，得 $y$ 截距为 $(0, ${d})$。${d === 0 ? `令 $y = 0$ 得 $x(x^2 - ${3 * a * a}) = 0$，故 $x$ 截距为 $0, \\pm ${a}\\sqrt{3}$。` : `令 $x^3 - ${3 * a * a}x ${cTerm} = 0$ 估算实根位置辅助定形。`}` },
+                { title: '第三步：渐近线分析', content: `多项式函数在 $\\mathbb{R}$ 上处处连续，<strong>不存在任何垂直、水平或斜渐近线</strong>。当 $x \\to +\\infty$ 时 $y \\to +\\infty$；当 $x \\to -\\infty$ 时 $y \\to -\\infty$。` },
+                { title: '第四步：一阶导数与极值点 (Turning Points)', content: `$f'(x) = 3x^2 - ${3 * a * a} = 3(x + ${a})(x - ${a})$。令 $f'(x) = 0$ 得驻点 $x = -${a}$ 与 $x = ${a}$。<br/>• 当 $x < -${a}$ 时 $f'(x) > 0$；当 $-${a} < x < ${a}$ 时 $f'(x) < 0$；当 $x > ${a}$ 时 $f'(x) > 0$。<br/>• 故<strong>极大值点</strong>为 $(-${a}, ${yMax})$，<strong>极小值点</strong>为 $(${a}, ${yMin})$。` },
+                { title: '第五步：二阶导数、凹凸性与拐点', content: `$f''(x) = 6x$。令 $f''(x) = 0$ 得 $x = 0$。<br/>• 当 $x < 0$ 时 $f''(x) < 0$（下凹 ∩）；当 $x > 0$ 时 $f''(x) > 0$（上凹 ∪）。<br/>• 凹凸性在 $x = 0$ 处改变，故<strong>拐点</strong>为 $(0, ${d})$。` }
+              ]
+            };
+          } else {
+            // Quartic: f(x) = x^4 - 2 a^2 x^2
+            const a = ((i / 2) % 3) + 1; // 1, 2, 3
+            const yMin = -Math.pow(a, 4);
+            const infX = fracTex(a, 1) === '1' ? '\\frac{1}{\\sqrt{3}}' : `\\frac{${a}}{\\sqrt{3}}`;
+            const infY = fracTex(-5 * Math.pow(a, 4), 9);
+            return {
+              typeTag: '四次偶函数多项式',
+              formulaTex: `f(x) = x^4 - ${2 * a * a}x^2`,
+              fn: x => Math.pow(x, 4) - 2 * a * a * x * x,
+              dfn: x => 4 * Math.pow(x, 3) - 4 * a * a * x,
+              d2fn: x => 12 * x * x - 4 * a * a,
+              xRange: [-2.1 * a, 2.1 * a],
+              yRange: [yMin - 2 * a * a, 3 * Math.pow(a, 4)],
+              vAsym: [],
+              hAsym: [],
+              oAsym: null,
+              maxPts: [{ x: 0, y: 0, label: '极大 (0, 0)' }],
+              minPts: [
+                { x: -a, y: yMin, label: `极小 (${-a}, ${yMin})` },
+                { x: a, y: yMin, label: `极小 (${a}, ${yMin})` }
+              ],
+              infPts: [
+                { x: -a / Math.sqrt(3), y: (-5 * Math.pow(a, 4)) / 9, label: '左拐点' },
+                { x: a / Math.sqrt(3), y: (-5 * Math.pow(a, 4)) / 9, label: '右拐点' }
+              ],
+              rubric: [
+                { title: '第一步：定义域与对称性', content: `定义域为 $\\mathbb{R}$。因 $f(-x) = (-x)^4 - ${2 * a * a}(-x)^2 = f(x)$，曲线为<strong>偶函数，关于 $y$ 轴对称</strong>。` },
+                { title: '第二步：坐标轴截距', content: `$y$ 截距为 $(0, 0)$。令 $x^2(x^2 - ${2 * a * a}) = 0$，得 $x$ 截距为 $0$ 及 $\\pm ${a}\\sqrt{2}$。` },
+                { title: '第三步：渐近线分析', content: `无渐近线；当 $x \\to \\pm\\infty$ 时，$y \\to +\\infty$（呈典型 W 形对称曲线）。` },
+                { title: '第四步：一阶导数与极值点', content: `$f'(x) = 4x^3 - ${4 * a * a}x = 4x(x + ${a})(x - ${a})$，驻点为 $x = 0, \\pm ${a}$。<br/>• <strong>局部极大值点：</strong>$(0, 0)$；<strong>局部极小值点：</strong>$(-${a}, ${yMin})$ 与 $(${a}, ${yMin})$。` },
+                { title: '第五步：二阶导数与双拐点', content: `$f''(x) = 12x^2 - ${4 * a * a} = 4(3x^2 - ${a * a})$，令 $f''(x) = 0$ 得 $x = \\pm ${infX}$。两侧均发生变号，故有两个对称拐点 $\\left(\\pm ${infX}, ${infY}\\right)$。` }
+              ]
+            };
+          }
+        }
+
+        // 36..75: Intermediate — Rational functions with Vertical/Horizontal & Oblique Asymptotes
+        if (i <= 75) {
+          if (i % 2 === 0) {
+            // Oblique asymptote: f(x) = (x^2 - k x + c) / (x - k) = x + c/(x - k)
+            const k = ((i - 36) % 4) + 1; // vertical asym x = k
+            const a = ((i - 36) % 3) + 1; // c = a^2 so turning points are clean integers k +- a!
+            const c = a * a;
+            // f(x) = x + a^2 / (x - k) = (x^2 - k x + a^2) / (x - k)
+            const yMax = (k - a) - a; // f(k - a) = (k - a) + a^2 / (-a) = k - 2a
+            const yMin = (k + a) + a; // f(k + a) = (k + a) + a^2 / a = k + 2a
+            return {
+              typeTag: '有理分式 (含斜渐近线)',
+              formulaTex: `f(x) = \\frac{x^2 - ${k}x + ${c}}{x - ${k}}`,
+              fn: x => (x * x - k * x + c) / (x - k),
+              dfn: x => 1 - c / Math.pow(x - k, 2),
+              d2fn: x => (2 * c) / Math.pow(x - k, 3),
+              xRange: [k - 4 * a - 1, k + 4 * a + 1],
+              yRange: [yMax - 4 * a, yMin + 4 * a],
+              vAsym: [{ x: k, label: `x = ${k}` }],
+              hAsym: [],
+              oAsym: { m: 1, b: 0, label: 'y = x' },
+              maxPts: [{ x: k - a, y: yMax, label: `极大 (${k - a}, ${yMax})` }],
+              minPts: [{ x: k + a, y: yMin, label: `极小 (${k + a}, ${yMin})` }],
+              infPts: [],
+              rubric: [
+                { title: '第一步：定义域与多项式长除法变形', content: `定义域为 $x \\neq ${k}$。利用长除法将假分式化为带余式：$$f(x) = x + \\frac{${c}}{x - ${k}}$$` },
+                { title: '第二步：坐标轴截距', content: `令 $x = 0$，得 $y$ 截距为 $\\left(0, -${fracTex(c, k)}\\right)$。因分子判别式 $\\Delta = ${k}^2 - 4(${c}) = ${k * k - 4 * c} ${k * k - 4 * c < 0 ? '< 0$，故无 $x$ 截距' : '\\ge 0$，可解分子得 $x$ 截距'}。` },
+                { title: '第三步：垂直渐近线与斜渐近线 (DSE M2 核心得分点)', content: `• <strong>垂直渐近线：</strong>分母为零处，即 $x = ${k}$。<br/>• <strong>斜渐近线 (Oblique Asymptote)：</strong>当 $x \\to \\pm\\infty$ 时，$\\frac{${c}}{x - ${k}} \\to 0$，故 $f(x) - x \\to 0$，斜渐近线为 $y = x$！` },
+                { title: '第四步：一阶导数与极值点', content: `$f'(x) = 1 - \\frac{${c}}{(x - ${k})^2} = \\frac{(x - ${k})^2 - ${c}}{(x - ${k})^2}$。<br/>令 $f'(x) = 0$ 得 $(x - ${k})^2 = ${c} \\implies x = ${k - a}$ 或 $x = ${k + a}$。<br/>• <strong>极大值点：</strong>$(${k - a}, ${yMax})$；<strong>极小值点：</strong>$(${k + a}, ${yMin})$。` },
+                { title: '第五步：二阶导数与凹凸性', content: `$f''(x) = \\frac{${2 * c}}{(x - ${k})^3}$。当 $x < ${k}$ 时 $f''(x) < 0$（下凹）；当 $x > ${k}$ 时 $f''(x) > 0$（上凹）。因 $x = ${k}$ 不在定义域内，故<strong>无拐点</strong>。` }
+              ]
+            };
+          } else {
+            // Rational with horizontal & vertical asymptotes: f(x) = (a x + b) / (x - k)
+            const k = ((i - 35) % 4) + 1;
+            const a = ((i - 35) % 3) + 2;
+            const b = -a * k + 2; // so f(x) = a + 2/(x - k)
+            return {
+              typeTag: '双曲有理分式 (水平+垂直渐近线)',
+              formulaTex: `f(x) = \\frac{${a}x ${constTex(b)}}{x - ${k}}`,
+              fn: x => (a * x + b) / (x - k),
+              dfn: x => -2 / Math.pow(x - k, 2),
+              d2fn: x => 4 / Math.pow(x - k, 3),
+              xRange: [k - 5, k + 5],
+              yRange: [a - 5, a + 5],
+              vAsym: [{ x: k, label: `x = ${k}` }],
+              hAsym: [{ y: a, label: `y = ${a}` }],
+              oAsym: null,
+              maxPts: [],
+              minPts: [],
+              infPts: [],
+              rubric: [
+                { title: '第一步：定义域与变形', content: `定义域为 $x \\neq ${k}$。分离常数得 $f(x) = ${a} + \\frac{2}{x - ${k}}$。` },
+                { title: '第二步：坐标轴截距', content: `$y$ 截距：$\\left(0, -${fracTex(b, k)}\\right)$；$x$ 截距：$\\left(-${fracTex(b, a)}, 0\\right)$。` },
+                { title: '第三步：垂直渐近线与水平渐近线', content: `• <strong>垂直渐近线：</strong>$x = ${k}$。<br/>• <strong>水平渐近线：</strong>$\\lim_{x\\to\\pm\\infty} f(x) = ${a}$，故为 $y = ${a}$。` },
+                { title: '第四步：一阶导数与单调性', content: `$f'(x) = -\\frac{2}{(x - ${k})^2} < 0$ 对所有 $x \\neq ${k}$ 恒成立，故函数在 $(-\\infty, ${k})$ 和 $(${k}, +\\infty)$ 上均<strong>严格单调递减</strong>，无极值点。` },
+                { title: '第五步：二阶导数与凹凸性', content: `$f''(x) = \\frac{4}{(x - ${k})^3}$。当 $x < ${k}$ 时下凹；当 $x > ${k}$ 时上凹，无拐点。` }
+              ]
+            };
+          }
+        }
+
+        // 76..100: Hard — Higher-order rational f(x) = x^2 / (x^2 - a^2) or radical sqrt(x^2 + a^2) or x * e^(-x)
+        const variant = (i - 76) % 3;
+        if (variant === 0) {
+          // Even rational with 2 vertical asymptotes: f(x) = x^2 / (x^2 - a^2)
+          const a = ((i - 76) % 3) + 1;
+          return {
+            typeTag: '双垂直渐近线偶有理函数 (困难)',
+            formulaTex: `f(x) = \\frac{x^2}{x^2 - ${a * a}}`,
+            fn: x => (x * x) / (x * x - a * a),
+            dfn: x => (-2 * a * a * x) / Math.pow(x * x - a * a, 2),
+            d2fn: x => (2 * a * a * (3 * x * x + a * a)) / Math.pow(x * x - a * a, 3),
+            xRange: [-2.5 * a - 1, 2.5 * a + 1],
+            yRange: [-4, 5],
+            vAsym: [
+              { x: -a, label: `x = -${a}` },
+              { x: a, label: `x = ${a}` }
+            ],
+            hAsym: [{ y: 1, label: 'y = 1' }],
+            oAsym: null,
+            maxPts: [{ x: 0, y: 0, label: '极大 (0, 0)' }],
+            minPts: [],
+            infPts: [],
+            rubric: [
+              { title: '第一步：定义域与对称性', content: `定义域为 $x \\neq \\pm ${a}$。因 $f(-x) = f(x)$，曲线为<strong>偶函数，关于 $y$ 轴对称</strong>。` },
+              { title: '第二步：坐标轴截距', content: `令 $x = 0$ 得 $y = 0$，故曲线仅在原点 $(0, 0)$ 处与两坐标轴相交。` },
+              { title: '第三步：三条渐近线方程', content: `• <strong>垂直渐近线：</strong>两条，分别为 $x = -${a}$ 与 $x = ${a}$。<br/>• <strong>水平渐近线：</strong>$\\lim_{x\\to\\pm\\infty} \\frac{x^2}{x^2 - ${a * a}} = 1$，故为 $y = 1$。` },
+              { title: '第四步：一阶导数与极值点', content: `$f'(x) = \\frac{-${2 * a * a}x}{(x^2 - ${a * a})^2}$。令 $f'(x) = 0$ 得唯一驻点 $x = 0$。<br/>• 当 $x < 0$ ($x\\neq -${a}$) 时 $f'(x) > 0$；当 $x > 0$ ($x\\neq ${a}$) 时 $f'(x) < 0$。<br/>• 故 $(0, 0)$ 为<strong>局部极大值点</strong>。` },
+              { title: '第五步：二阶导数与凹凸性', content: `$f''(x) = \\frac{${2 * a * a}(3x^2 + ${a * a})}{(x^2 - ${a * a})^3}$。分子恒正，符号完全取决于分母 $(x^2 - ${a * a})^3$：<br/>• 在 $(-${a}, ${a})$ 内下凹 ($f'' < 0$)；在 $(-\\infty, -${a})$ 与 $(${a}, +\\infty)$ 上凹 ($f'' > 0$)，无拐点。` }
+            ]
+          };
+        } else if (variant === 1) {
+          // Radical function with two oblique asymptotes: f(x) = sqrt(x^2 + a^2)
+          const a = ((i - 76) % 4) + 1;
+          return {
+            typeTag: '根式函数与双斜渐近线 (困难)',
+            formulaTex: `f(x) = \\sqrt{x^2 + ${a * a}}`,
+            fn: x => Math.sqrt(x * x + a * a),
+            dfn: x => x / Math.sqrt(x * x + a * a),
+            d2fn: x => (a * a) / Math.pow(x * x + a * a, 1.5),
+            xRange: [-3 * a - 1, 3 * a + 1],
+            yRange: [-0.5, 3.5 * a + 1],
+            vAsym: [],
+            hAsym: [],
+            oAsym: { m: 1, b: 0, label: 'y = x (x→+∞)' },
+            oAsym2: { m: -1, b: 0, label: 'y = -x (x→-∞)' },
+            maxPts: [],
+            minPts: [{ x: 0, y: a, label: `极小 (0, ${a})` }],
+            infPts: [],
+            rubric: [
+              { title: '第一步：定义域与对称性', content: `因 $x^2 + ${a * a} > 0$ 恒成立，定义域为 $\\mathbb{R}$。且 $f(-x) = f(x)$，为<strong>偶函数，关于 $y$ 轴对称</strong>。` },
+              { title: '第二步：坐标轴截距', content: `$y$ 截距为 $(0, ${a})$；无 $x$ 截距（因 $y \\ge ${a} > 0$）。` },
+              { title: '第三步：双侧斜渐近线 (DSE M2 高阶考点)', content: `• 当 $x \\to +\\infty$ 时，$\\sqrt{x^2 + ${a * a}} - x = \\frac{${a * a}}{\\sqrt{x^2 + ${a * a}} + x} \\to 0$，故右侧斜渐近线为 $y = x$。<br/>• 当 $x \\to -\\infty$ 时，由偶对称性知左侧斜渐近线为 $y = -x$。` },
+              { title: '第四步：一阶导数与极小值', content: `$f'(x) = \\frac{x}{\\sqrt{x^2 + ${a * a}}}$。令 $f'(x) = 0$ 得 $x = 0$，两侧由负变正，故 $(0, ${a})$ 为<strong>全局极小值点</strong>。` },
+              { title: '第五步：二阶导数与凹凸性', content: `$f''(x) = \\frac{${a * a}}{(x^2 + ${a * a})^{3/2}} > 0$ 恒成立，曲线在 $\\mathbb{R}$ 上处处<strong>上凹 (∪)</strong>，无拐点。` }
+            ]
+          };
+        } else {
+          // Exponential curve: f(x) = x * e^(-k x)
+          const k = ((i - 76) % 3) + 1;
+          const xMax = 1 / k;
+          const yMax = 1 / (k * Math.E);
+          const xInf = 2 / k;
+          const yInf = 2 / (k * Math.E * Math.E);
+          return {
+            typeTag: '指数衰减曲线 (困难)',
+            formulaTex: `f(x) = x e^{-${k === 1 ? '' : k}x}`,
+            fn: x => x * Math.exp(-k * x),
+            dfn: x => (1 - k * x) * Math.exp(-k * x),
+            d2fn: x => k * (k * x - 2) * Math.exp(-k * x),
+            xRange: [-1.2 / k, 4.5 / k],
+            yRange: [-1.2 / k, yMax * 1.6],
+            vAsym: [],
+            hAsym: [{ y: 0, label: 'y = 0 (x→+∞)' }],
+            oAsym: null,
+            maxPts: [{ x: xMax, y: yMax, label: `极大 (${fracTex(1, k)}, ${k === 1 ? 'e^{-1}' : `${k}^{-1}e^{-1}`})` }],
+            minPts: [],
+            infPts: [{ x: xInf, y: yInf, label: `拐点 (${fracTex(2, k)}, ${fracTex(2, k)}e^{-2})` }],
+            rubric: [
+              { title: '第一步：定义域与符号区域', content: `定义域为 $\\mathbb{R}$。当 $x < 0$ 时 $y < 0$；当 $x > 0$ 时 $y > 0$。` },
+              { title: '第二步：坐标轴截距', content: `唯一坐标轴截距为原点 $(0, 0)$。` },
+              { title: '第三步：单侧水平渐近线', content: `当 $x \\to +\\infty$ 时，$\\lim_{x\\to +\\infty} \\frac{x}{e^{${k === 1 ? '' : k}x}} = 0$，故正半轴水平渐近线为 $y = 0$；当 $x \\to -\\infty$ 时，$y \\to -\\infty$。` },
+              { title: '第四步：一阶导数与极大值', content: `$f'(x) = (1 - ${k === 1 ? '' : k}x)e^{-${k === 1 ? '' : k}x}$。令 $f'(x) = 0$ 得 $x = ${fracTex(1, k)}$，左侧正右侧负，故<strong>极大值点</strong>为 $\\left(${fracTex(1, k)}, \\frac{1}{${k === 1 ? '' : k}e}\\right)$。` },
+              { title: '第五步：二阶导数与拐点', content: `$f''(x) = ${k === 1 ? '' : k}(${k === 1 ? '' : k}x - 2)e^{-${k === 1 ? '' : k}x}$。令 $f''(x) = 0$ 得 $x = ${fracTex(2, k)}$，左侧下凹、右侧上凹，故<strong>拐点</strong>为 $\\left(${fracTex(2, k)}, \\frac{2}{${k === 1 ? '' : k}e^2}\\right)$。` }
+            ]
+          };
+        }
+      }
+
+      let currentCsIndex = 1; // 1..100
+      let currentCsDiffFilter = 'all';
+      let isGraphMasked = false;
+
+      function initCurveSketchingLab() {
+        document.querySelectorAll('.cs-diff-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentCsDiffFilter = btn.dataset.csdiff;
+            document.querySelectorAll('.cs-diff-btn').forEach(b => {
+              b.className = 'cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-white/60 transition';
+            });
+            btn.className = 'cs-diff-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+            renderCsGrid();
+          });
+        });
+
+        document.getElementById('csPrevBtn').addEventListener('click', () => {
+          if (currentCsIndex > 1) {
+            currentCsIndex--;
+            renderCsGrid();
+            renderActiveCurveProblem();
+          }
+        });
+
+        document.getElementById('csNextBtn').addEventListener('click', () => {
+          if (currentCsIndex < 100) {
+            currentCsIndex++;
+            renderCsGrid();
+            renderActiveCurveProblem();
+          }
+        });
+
+        const toggleMask = () => {
+          isGraphMasked = !isGraphMasked;
+          updateGraphMaskUI();
+        };
+        document.getElementById('toggleGraphMaskBtn').addEventListener('click', toggleMask);
+        document.getElementById('revealGraphFromMaskBtn').addEventListener('click', () => {
+          isGraphMasked = false;
+          updateGraphMaskUI();
+        });
+
+        document.getElementById('csMasteredBtn').addEventListener('click', () => {
+          const key = `cs_${currentCsIndex}`;
+          appState.mastered[key] = !appState.mastered[key];
+          saveState();
+          renderCsGrid();
+          updateCsMasteredBtnUI();
+          showToast(appState.mastered[key] ? '已掌握该曲线描绘题！' : '已取消掌握标记', appState.mastered[key] ? 'success' : 'info');
+        });
+
+        let allExpanded = true;
+        document.getElementById('toggleAllCsStepsBtn').addEventListener('click', () => {
+          allExpanded = !allExpanded;
+          document.querySelectorAll('.cs-step-body').forEach(el => {
+            if (allExpanded) el.classList.remove('hidden');
+            else el.classList.add('hidden');
+          });
+        });
+
+        // Interactive Mouse Hover on csCanvas
+        const csCanvas = document.getElementById('csCanvas');
+        csCanvas.addEventListener('mousemove', e => {
+          if (isGraphMasked) return;
+          const rect = csCanvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const prob = generateCurveProblem(currentCsIndex);
+          const [xMin, xMax] = prob.xRange;
+          const xVal = xMin + (mx / rect.width) * (xMax - xMin);
+          const yVal = prob.fn(xVal);
+          const dyVal = prob.dfn(xVal);
+          const d2yVal = prob.d2fn(xVal);
+
+          const hud = document.getElementById('csCrosshairHud');
+          if (Number.isFinite(yVal) && Math.abs(yVal) < 1000) {
+            hud.textContent = `x = ${xVal.toFixed(2)} | y = ${yVal.toFixed(2)} | f'(x) ${dyVal >= 0 ? '≥ 0 (增)' : '< 0 (减)'} | f''(x) ${d2yVal >= 0 ? '≥ 0 (上凹)' : '< 0 (下凹)'}`;
+          } else {
+            hud.textContent = `x = ${xVal.toFixed(2)} | 靠近垂直渐近线 (趋向 ±∞)`;
+          }
+          drawCsCanvas(mx);
+        });
+
+        csCanvas.addEventListener('mouseleave', () => {
+          document.getElementById('csCrosshairHud').textContent = '移动鼠标查看坐标 (x, y) 与导数符号';
+          drawCsCanvas(null);
+        });
+
+        renderCsGrid();
+        renderActiveCurveProblem();
+      }
+
+      function updateGraphMaskUI() {
+        const overlay = document.getElementById('csGraphMaskOverlay');
+        const btn = document.getElementById('toggleGraphMaskBtn');
+        if (isGraphMasked) {
+          overlay.classList.remove('hidden');
+          btn.textContent = '✨ 显示标准 DSE 图像对比';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer';
+        } else {
+          overlay.classList.add('hidden');
+          btn.textContent = '👁️ 隐藏图像 (自己先画草图)';
+          btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition cursor-pointer';
+          drawCsCanvas(null);
+        }
+      }
+
+      function updateCsMasteredBtnUI() {
+        const isM = !!appState.mastered[`cs_${currentCsIndex}`];
+        const btn = document.getElementById('csMasteredBtn');
+        if (isM) {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer';
+          btn.textContent = '☑ 已掌握';
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-50 transition cursor-pointer';
+          btn.textContent = '☐ 标记已掌握';
+        }
+      }
+
+      function renderCsGrid() {
+        const grid = document.getElementById('csNumberGrid');
+        let html = '';
+        for (let i = 1; i <= 100; i++) {
+          const tier = getDiffTier(i);
+          if (currentCsDiffFilter !== 'all' && tier.key !== currentCsDiffFilter) continue;
+
+          const isMastered = !!appState.mastered[`cs_${i}`];
+          const isCurrent = i === currentCsIndex;
+
+          let btnCls = 'h-8 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ';
+          if (isCurrent) {
+            btnCls += 'ring-2 ring-indigo-600 ring-offset-1 bg-indigo-900 text-white';
+          } else if (isMastered) {
+            btnCls += 'bg-indigo-600 text-white hover:bg-indigo-700';
+          } else if (tier.key === 'easy') {
+            btnCls += 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100';
+          } else if (tier.key === 'medium') {
+            btnCls += 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+          } else {
+            btnCls += 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100';
+          }
+          html += `<button data-csidx="${i}" class="${btnCls}">${i}</button>`;
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            currentCsIndex = parseInt(b.dataset.csidx, 10);
+            renderCsGrid();
+            renderActiveCurveProblem();
+          });
+        });
+      }
+
+      function renderActiveCurveProblem() {
+        const prob = generateCurveProblem(currentCsIndex);
+        const tier = getDiffTier(currentCsIndex);
+
+        document.getElementById('csIndexBadge').textContent = `CS #${currentCsIndex}`;
+        const badge = document.getElementById('csDiffBadge');
+        badge.textContent = tier.label;
+        badge.className = `px-3 py-1 rounded-full text-xs font-bold ${tier.badgeCls}`;
+        document.getElementById('csTypeTag').textContent = prob.typeTag;
+        document.getElementById('csFuncFormula').innerHTML = `$$${prob.formulaTex}$$`;
+
+        // Render 5 rubric steps
+        const stepsEl = document.getElementById('csRubricSteps');
+        stepsEl.innerHTML = prob.rubric.map((step, idx) => `
+          <div class="rounded-xl border border-slate-200 overflow-hidden">
+            <button type="button" class="cs-step-toggle w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer">
+              <span class="font-bold text-sm text-indigo-950">${step.title}</span>
+              <span class="text-xs font-bold text-indigo-600">点击展开/收起</span>
+            </button>
+            <div class="cs-step-body p-4 text-sm text-slate-800 bg-white leading-relaxed border-t border-slate-100">
+              ${step.content}
+            </div>
+          </div>
+        `).join('');
+
+        stepsEl.querySelectorAll('.cs-step-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            btn.nextElementSibling.classList.toggle('hidden');
+          });
+        });
+
+        updateCsMasteredBtnUI();
+        updateGraphMaskUI();
+        renderMathIn(document.getElementById('tab-sketching'));
+        drawCsCanvas(null);
+      }
+
+      function drawCsCanvas(hoverPxX) {
+        const canvas = document.getElementById('csCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+
+        const prob = generateCurveProblem(currentCsIndex);
+        const [xMin, xMax] = prob.xRange;
+        const [yMin, yMax] = prob.yRange;
+
+        const toPx = x => ((x - xMin) / (xMax - xMin)) * W;
+        const toPy = y => H - ((y - yMin) / (yMax - yMin)) * H;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Light coordinate grid
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        const xStep = Math.max(1, Math.round((xMax - xMin) / 10));
+        const yStep = Math.max(1, Math.round((yMax - yMin) / 8));
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx += xStep) {
+          ctx.beginPath();
+          ctx.moveTo(toPx(gx), 0);
+          ctx.lineTo(toPx(gx), H);
+          ctx.stroke();
+        }
+        for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy += yStep) {
+          ctx.beginPath();
+          ctx.moveTo(0, toPy(gy));
+          ctx.lineTo(W, toPy(gy));
+          ctx.stroke();
+        }
+
+        // X and Y Axes
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.6;
+        if (yMin <= 0 && yMax >= 0) {
+          ctx.beginPath();
+          ctx.moveTo(0, toPy(0));
+          ctx.lineTo(W, toPy(0));
+          ctx.stroke();
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText('x', W - 14, toPy(0) - 6);
+        }
+        if (xMin <= 0 && xMax >= 0) {
+          ctx.beginPath();
+          ctx.moveTo(toPx(0), 0);
+          ctx.lineTo(toPx(0), H);
+          ctx.stroke();
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 12px Inter, sans-serif';
+          ctx.fillText('y', toPx(0) + 6, 14);
+        }
+
+        // Dashed Asymptotes (Rose)
+        ctx.save();
+        ctx.strokeStyle = '#e11d48';
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.7;
+        ctx.fillStyle = '#e11d48';
+        ctx.font = 'bold 11px Inter, sans-serif';
+
+        prob.vAsym.forEach(va => {
+          const px = toPx(va.x);
+          ctx.beginPath();
+          ctx.moveTo(px, 0);
+          ctx.lineTo(px, H);
+          ctx.stroke();
+          ctx.fillText(va.label, px + 5, 22);
+        });
+
+        prob.hAsym.forEach(ha => {
+          const py = toPy(ha.y);
+          ctx.beginPath();
+          ctx.moveTo(0, py);
+          ctx.lineTo(W, py);
+          ctx.stroke();
+          ctx.fillText(ha.label, 12, py - 6);
+        });
+
+        [prob.oAsym, prob.oAsym2].forEach(oa => {
+          if (!oa) return;
+          ctx.beginPath();
+          ctx.moveTo(toPx(xMin), toPy(oa.m * xMin + oa.b));
+          ctx.lineTo(toPx(xMax), toPy(oa.m * xMax + oa.b));
+          ctx.stroke();
+          ctx.fillText(oa.label, W - 115, toPy(oa.m * (xMax - 1.5) + oa.b) - 8);
+        });
+        ctx.restore();
+
+        // Plot Function Curve y = f(x) in Indigo
+        ctx.strokeStyle = '#312e81';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        let penDown = false;
+        let prevPy = null;
+        const samples = 600;
+        for (let s = 0; s <= samples; s++) {
+          const x = xMin + (s / samples) * (xMax - xMin);
+          // Skip near vertical asymptotes
+          const nearVa = prob.vAsym.some(va => Math.abs(x - va.x) < (xMax - xMin) / 180);
+          if (nearVa) {
+            penDown = false;
+            prevPy = null;
+            continue;
+          }
+          const y = prob.fn(x);
+          if (!Number.isFinite(y) || y < yMin - (yMax - yMin) * 0.5 || y > yMax + (yMax - yMin) * 0.5) {
+            penDown = false;
+            prevPy = null;
+            continue;
+          }
+          const px = toPx(x);
+          const py = toPy(y);
+          if (prevPy !== null && Math.abs(py - prevPy) > H * 0.6) {
+            penDown = false;
+          }
+          if (!penDown) {
+            ctx.moveTo(px, py);
+            penDown = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+          prevPy = py;
+        }
+        ctx.stroke();
+
+        // Plot Turning Points (Emerald) & Inflexion Points (Amber)
+        const drawMarker = (pt, fill, textColor) => {
+          const px = toPx(pt.x);
+          const py = toPy(pt.y);
+          if (px < 0 || px > W || py < 0 || py > H) return;
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = textColor;
+          ctx.font = 'bold 11px Noto Sans SC, sans-serif';
+          ctx.fillText(pt.label, Math.min(W - 85, px + 7), Math.max(16, py - 7));
+        };
+
+        prob.maxPts.forEach(p => drawMarker(p, '#10b981', '#065f46'));
+        prob.minPts.forEach(p => drawMarker(p, '#10b981', '#065f46'));
+        prob.infPts.forEach(p => drawMarker(p, '#f59e0b', '#92400e'));
+
+        // Hover Crosshair
+        if (hoverPxX !== null) {
+          const hx = xMin + (hoverPxX / W) * (xMax - xMin);
+          const hy = prob.fn(hx);
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hoverPxX, 0);
+          ctx.lineTo(hoverPxX, H);
+          ctx.stroke();
+
+          if (Number.isFinite(hy)) {
+            const hpy = toPy(hy);
+            if (hpy >= 0 && hpy <= H) {
+              ctx.fillStyle = '#0f172a';
+              ctx.beginPath();
+              ctx.arc(hoverPxX, hpy, 4.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+       * 6. MAIN NAVIGATION & INITIALIZATION
+       * --------------------------------------------------------------------- */
+      function initNavigation() {
+        const tabBtns = document.querySelectorAll('.main-tab-btn');
+        const panels = document.querySelectorAll('.tab-panel');
+
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            tabBtns.forEach(b => {
+              b.classList.remove('tab-active');
+              b.classList.add('bg-white/10', 'hover:bg-white/20', 'text-slate-200');
+            });
+            btn.classList.add('tab-active');
+            btn.classList.remove('bg-white/10', 'hover:bg-white/20', 'text-slate-200');
+
+            panels.forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(`tab-${target}`);
+            activePanel.classList.remove('hidden');
+
+            renderMathIn(activePanel);
+            if (target === 'concepts') drawConceptCanvas();
+            if (target === 'sketching') drawCsCanvas(null);
+          });
+        });
+
+        // Pillar buttons
+        document.querySelectorAll('.pillar-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            renderPillar(parseInt(btn.dataset.pillar, 10));
+          });
+        });
+
+        // Reset modal handlers
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('openResetModalBtn').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          appState.mastered = {};
+          saveState();
+          refreshCategoryTabsUI();
+          renderQuestionGrid();
+          updateMasteredButtonUI();
+          renderCsGrid();
+          updateCsMasteredBtnUI();
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          showToast('已清空所有学习进度记录', 'warn');
+        });
+
+        // Responsive canvas redraw
+        window.addEventListener('resize', () => {
+          drawConceptCanvas();
+          drawCsCanvas(null);
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initCountdown();
+        initNavigation();
+        renderPillar(0);
+        initPracticeModule();
+        initCurveSketchingLab();
+        updateGlobalProgressUI();
+
+        // Ensure KaTeX renders once deferred script finishes loading
+        setTimeout(() => renderMathIn(document.body), 350);
+        setTimeout(() => renderMathIn(document.body), 1200);
+      });
+    })();
+  </script>
+</body>
+</html>
